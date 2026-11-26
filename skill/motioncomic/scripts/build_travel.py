@@ -309,7 +309,7 @@ _TEMPLATE_DIR = os.path.join(_deps.templates("quadrinho"), "manga-dinamico")
 
 
 def _textless(page_png):
-    """A cópia SEM texto, irmã do pagina.png (emitida pelo build_pagina)."""
+    """A cópia SEM texto, irmê do pagina.png (emitida pelo build_pagina)."""
     return os.path.join(os.path.dirname(page_png), "pagina-textless.png")
 
 

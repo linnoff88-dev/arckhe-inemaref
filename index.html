@@ -110,7 +110,7 @@
 <div>
 <span class="chip">Fábrica de conteúdo · pessoa real</span>
 <h1>Uma foto vira <span class="amb">história em quadrinhos</span>.</h1>
-<p class="lead">Entro com uma foto (ou uma descrição) e uma história. Saem artefatos com a
+<p class="lead">Entro com uma foto (ou uma descriçêo) e uma história. Saem artefatos com a
         <strong>mesma pessoa consistente</strong>: ficha de personagem → página de HQ → motion comic narrado. Tudo local.</p>
 <div class="cta">
 <a class="btn" href="#guia">Começar o guia</a>
@@ -128,7 +128,7 @@
     que trava tudo — e a reusa em cada artefato seguinte.</p>
 <div class="grid g3">
 <div class="card"><h3>🔒 Referência travada</h3><p>Uma ficha (retrato + bio + traços + grid) vira a fonte de verdade do personagem, atravessando página, vídeo e episódios.</p></div>
-<div class="card"><h3>🧱 Textless + camada</h3><p>O motor de imagem gera só a arte sem texto; narração, balões e SFX são camada HTML/CSS renderizada — editável e nítida.</p></div>
+<div class="card"><h3>🧱 Textless + camada</h3><p>O motor de imagem gera só a arte sem texto; narraçêo, balões e SFX sêo camada HTML/CSS renderizada — editável e nítida.</p></div>
 <div class="card"><h3>🖥️ Local e determinístico</h3><p>Imagem no flux2-klein (inemaimg), voz no inemavox, montagem em ffmpeg/Chromium. Sem nuvem, sem assinatura.</p></div>
 </div>
 </div></section>
@@ -147,7 +147,7 @@
 </div>
 <div class="grid g3" style="margin-top:26px">
 <div class="card"><h3>🪪 folder</h3><p><strong>Cria a referência.</strong> A ficha do personagem (retrato + bio + traços + grid) a partir de 1 foto ou texto. 2 layouts × 2 artes.</p></div>
-<div class="card"><h3>🗯️ quadrinho</h3><p><strong>Monta a página.</strong> 6 quadros textless (mangá p&amp;b) + balão/SFX/legenda em camada, com posicionamento consciente de rosto. 2 modelos de grade.</p></div>
+<div class="card"><h3>🗯️ quadrinho</h3><p><strong>Monta a página.</strong> 6 quadros textless (mangá p&amp;b) + balêo/SFX/legenda em camada, com posicionamento consciente de rosto. 2 modelos de grade.</p></div>
 <div class="card"><h3>🎬 motioncomic</h3><p><strong>Vira vídeo.</strong> Forma A: slideshow narrado. <strong>Forma B</strong>: a câmera filma a página de papel real, mergulhando quadro a quadro.</p></div>
 </div>
 </div></section>
@@ -185,7 +185,7 @@ PY</pre>
 </div></div>
 <div class="step"><div class="b">2</div><div>
 <h3>Monte a página de HQ (quadrinho)</h3>
-<p>Um <code>roteiro.json</code> com <strong>exatamente 6 painéis</strong> (cena textless + narração/fala/SFX opcionais).
+<p>Um <code>roteiro.json</code> com <strong>exatamente 6 painéis</strong> (cena textless + narraçêo/fala/SFX opcionais).
       Reuse a <code>aparência</code> da referência pra manter a pessoa.</p>
 <pre><span class="k">python3</span> - &lt;&lt;'PY'
 <span class="k">import</span> sys, json
@@ -200,7 +200,7 @@ PY</pre>
 <div class="step"><div class="b">3</div><div>
 <h3>Vire vídeo — câmera sobre a página (motioncomic, Forma B)</h3>
 <p>Roteiro com páginas de <strong>6 quadros</strong>. A câmera abre na prancha, mergulha em cada quadro durante
-      a narração, afasta e encaixa no próximo. Precisa do inemavox de pé.</p>
+      a narraçêo, afasta e encaixa no próximo. Precisa do inemavox de pé.</p>
 <pre><span class="k">python3</span> - &lt;&lt;'PY'
 <span class="k">import</span> sys, json
 sys.path.insert(0, <span class="s">"skill/motioncomic/scripts"</span>)
@@ -211,7 +211,7 @@ PY</pre>
 </div></div>
 <div class="step"><div class="b">3b</div><div>
 <h3>Alternativa — slideshow narrado (Forma A)</h3>
-<p>Quando não precisa da página montada: uma imagem por vez, com zoom e narração voz-off.</p>
+<p>Quando nêo precisa da página montada: uma imagem por vez, com zoom e narraçêo voz-off.</p>
 <pre><span class="k">from</span> build_motion <span class="k">import</span> build_video
 build_video(rot, voice=<span class="s">"bella"</span>)             <span class="c"># saída: output/&lt;id&gt;/&lt;id&gt;.mp4</span></pre>
 </div></div>
@@ -232,7 +232,7 @@ build_video(rot, voice=<span class="s">"bella"</span>)             <span class="
 <h2>V1 construída; série e filme à frente</h2>
 <p class="sub">A base (referência → página → vídeo) está pronta e testada. O que vem reaproveita o ecossistema de vídeo já existente.</p>
 <div class="phase"><div class="tag">V1 ✅</div><div class="d"><strong>Referência → página → motion comic</strong><span>As 3 skills construídas e validadas: folder, quadrinho e motioncomic (Forma A slideshow + Forma B câmera sobre a página).</span></div></div>
-<div class="phase"><div class="tag">Em aberto</div><div class="d"><strong>Modo foto fiel</strong><span>Travar o rosto da pessoa real na geração (qwen-edit) — hoje estável só no modo texto/descrição.</span></div></div>
+<div class="phase"><div class="tag">Em aberto</div><div class="d"><strong>Modo foto fiel</strong><span>Travar o rosto da pessoa real na geraçêo (qwen-edit) — hoje estável só no modo texto/descriçêo.</span></div></div>
 <div class="phase"><div class="tag">V2</div><div class="d"><strong>Série / episódios</strong><span>Várias páginas, carrossel e episódios de um canal, mantendo a mesma referência.</span></div></div>
 <div class="phase"><div class="tag">V3</div><div class="d"><strong>Filme</strong><span>Vira vídeo longo reusando o videoprodutor do INEMA.</span></div></div>
 </div></section>

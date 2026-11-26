@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Trocar a moldura escura da página por um layout "galeria" (mat branco + cabeçalho + gutters uniformes finos, variante dark/white), emitir uma cópia **textless** da página para o vídeo, abrir o vídeo com a narração-gancho em t=0, e padronizar o destino em `~/projetos/output/<id>`.
+**Goal:** Trocar a moldura escura da página por um layout "galeria" (mat branco + cabeçalho + gutters uniformes finos, variante dark/white), emitir uma cópia **textless** da página para o vídeo, abrir o vídeo com a narraçêo-gancho em t=0, e padronizar o destino em `~/projetos/output/<id>`.
 
-**Architecture:** Mudanças concentradas em 3 skills já existentes — `quadrinho` (CSS dos 2 templates + `fill_pagina`/`build_pagina`), `motioncomic` (`build_travel` usa textless + `build_motion._title_clip` ganha áudio), `serie` (`config` + `build_serie` repassam destino/moldura/kicker/accent). Reusa o motor textless+camada e o padrão de teste com Chromium real já presente em `quadrinho/tests`.
+**Architecture:** Mudanças concentradas em 3 skills já existentes — `quadrinho` (CSS dos 2 templates + `fill_pagina`/`build_pagina`), `motioncomic` (`build_travel` usa textless + `build_motion._title_clip` ganha áudio), `serie` (`config` + `build_serie` repassam destino/moldura/kicker/accent). Reusa o motor textless+camada e o padrêo de teste com Chromium real já presente em `quadrinho/tests`.
 
 **Tech Stack:** Python 3 (stdlib), CSS, headless Chromium (screenshot), ffmpeg, inemavox TTS. Testes: scripts `test_*.py` rodáveis com `python3` (alguns renderizam com Chromium real, como os existentes).
 
@@ -26,7 +26,7 @@
 
 ---
 
-### Task 1: Destino padrão `~/projetos/output` (R4)
+### Task 1: Destino padrêo `~/projetos/output` (R4)
 
 **Files:**
 - Modify: `skill/serie/scripts/config.py:12` (FALLBACK formato.destino)
@@ -76,7 +76,7 @@ Em `skill/serie/scripts/config.py`, linha 12, troque `"destino": "output"` por:
 
 - [ ] **Step 4: Implement — config.yaml**
 
-Em `skill/serie/config.yaml`, na seção `formato`, troque a linha do destino por:
+Em `skill/serie/config.yaml`, na seçêo `formato`, troque a linha do destino por:
 
 ```yaml
   destino: ~/projetos/output    # pasta de saída -> <destino>/<serie-id>/ (+ manifesto.json)
@@ -154,7 +154,7 @@ E garanta que o `if __name__ == "__main__"` chama os dois novos testes.
 - [ ] **Step 2: Run test to verify it fails**
 
 Run: `python3 skill/quadrinho/tests/test_fill_pagina.py`
-Expected: falha — `class="kicker"` ainda não existe / placeholder `{{kicker}}` sem valor.
+Expected: falha — `class="kicker"` ainda nêo existe / placeholder `{{kicker}}` sem valor.
 
 - [ ] **Step 3: Implement — `{{kicker}}` nos dois template.html**
 
@@ -238,7 +238,7 @@ body { width: 1200px; height: 1600px; background: #fff; font-family: "Arial Blac
   -webkit-text-stroke: 3px #000; letter-spacing: .02em; text-shadow: 4px 4px 0 rgba(0,0,0,.6); z-index: 2; }
 ```
 
-(Mudanças vs. original: `.pagina` fica branca com mat; cabeçalho galeria com `.kicker`+`.titulo`; `.quadros` ganha `padding`+`background` = gutter uniforme; `.panel` perde o `border: 3px solid #000` — a separação agora é o gutter. Grade e camadas de texto inalteradas.)
+(Mudanças vs. original: `.pagina` fica branca com mat; cabeçalho galeria com `.kicker`+`.titulo`; `.quadros` ganha `padding`+`background` = gutter uniforme; `.panel` perde o `border: 3px solid #000` — a separaçêo agora é o gutter. Grade e camadas de texto inalteradas.)
 
 - [ ] **Step 6: Implement — style.css `grade-uniforme`**
 
@@ -249,7 +249,7 @@ Substitua **todo** o conteúdo de `skill/quadrinho/templates/grade-uniforme/styl
   grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr 1fr; }
 ```
 
-e **removendo** as 6 regras `.panel:nth-child(n) { grid-area: ... }` (a grade 2×3 não usa areas). Todo o resto (`:root`, `.pagina`, `.cabecalho`, `.kicker`, `.titulo`, `.panel`, `.panel-img`, `.narracao`, `.fala`, `.sfx`) é idêntico ao Step 5.
+e **removendo** as 6 regras `.panel:nth-child(n) { grid-area: ... }` (a grade 2×3 nêo usa areas). Todo o resto (`:root`, `.pagina`, `.cabecalho`, `.kicker`, `.titulo`, `.panel`, `.panel-img`, `.narracao`, `.fala`, `.sfx`) é idêntico ao Step 5.
 
 - [ ] **Step 7: Run tests to verify they pass**
 
@@ -315,9 +315,9 @@ if __name__ == "__main__":
 - [ ] **Step 2: Run test to verify it fails**
 
 Run: `python3 skill/quadrinho/tests/test_moldura_textless.py`
-Expected: TypeError (build_pagina não aceita `moldura`).
+Expected: TypeError (build_pagina nêo aceita `moldura`).
 
-- [ ] **Step 3: Implement — assinatura + injeção do `:root`**
+- [ ] **Step 3: Implement — assinatura + injeçêo do `:root`**
 
 Em `skill/quadrinho/scripts/build_pagina.py`, troque a assinatura (linha 27-28):
 
@@ -336,7 +336,7 @@ def build_pagina(roteiro, template_dir, arte="manga", out_dir="output",
                  moldura="dark", kicker=None, accent="#b08900"):
 ```
 
-Logo após a linha `html = fill(template_dir, roteiro, assets_dir=assets)` (linha ~54), insira a passagem do kicker e a injeção do `:root`:
+Logo após a linha `html = fill(template_dir, roteiro, assets_dir=assets)` (linha ~54), insira a passagem do kicker e a injeçêo do `:root`:
 
 ```python
     html = fill(template_dir, roteiro, assets_dir=assets,
@@ -411,7 +411,7 @@ E acrescente `test_emits_textless_png()` ao `if __name__`.
 - [ ] **Step 2: Run test to verify it fails**
 
 Run: `python3 skill/quadrinho/tests/test_moldura_textless.py`
-Expected: falha — `pagina-textless.png` não existe.
+Expected: falha — `pagina-textless.png` nêo existe.
 
 - [ ] **Step 3: Implement — render da cópia textless**
 
@@ -475,7 +475,7 @@ if __name__ == "__main__":
 - [ ] **Step 2: Run test to verify it fails**
 
 Run: `python3 skill/motioncomic/tests/test_textless_path.py`
-Expected: AttributeError (`_textless` não existe).
+Expected: AttributeError (`_textless` nêo existe).
 
 - [ ] **Step 3: Implement — helper `_textless`**
 
@@ -483,7 +483,7 @@ Em `skill/motioncomic/scripts/build_travel.py`, logo antes de `def _page_roteiro
 
 ```python
 def _textless(page_png):
-    """A cópia SEM texto, irmã do pagina.png (emitida pelo build_pagina)."""
+    """A cópia SEM texto, irmê do pagina.png (emitida pelo build_pagina)."""
     return os.path.join(os.path.dirname(page_png), "pagina-textless.png")
 ```
 
@@ -540,7 +540,7 @@ Depois, em **todas** as chamadas de clipe que usam `page_png` para a câmera, tr
 - linha ~420: `_seg_clip(travel_png, zoom_window(frames[i], HOLD_OUT, PW), frames[i], durs[i], hold, audio=wavs[i])`
 - linha ~425: `_seg_clip(travel_png, frames[i], zoom_window(frames[i + 1], HOLD_OUT, PW), T_TRANS, tr, bump=TRANS_BUMP)`
 
-(O fechamento usa `last_page_png`, que já é `travel_png`. O `_page_card_clip` NÃO usa page_png — fica intacto.)
+(O fechamento usa `last_page_png`, que já é `travel_png`. O `_page_card_clip` NêO usa page_png — fica intacto.)
 
 - [ ] **Step 6: Run test to verify it passes**
 
@@ -562,7 +562,7 @@ git commit -m "feat(motioncomic): Forma B viaja sobre pagina-textless + repassa 
 
 **Files:**
 - Modify: `skill/motioncomic/scripts/build_motion.py:49-67` (`_title_clip` aceita `audio`)
-- Modify: `skill/motioncomic/scripts/build_travel.py:355-411` (abertura no intro, não no chamada da pág 0)
+- Modify: `skill/motioncomic/scripts/build_travel.py:355-411` (abertura no intro, nêo no chamada da pág 0)
 - Test: `skill/motioncomic/tests/test_textless_path.py` (acrescenta um teste de assinatura)
 
 - [ ] **Step 1: Write the failing test**
@@ -582,17 +582,17 @@ E acrescente `test_title_clip_accepts_audio()` ao `if __name__`.
 - [ ] **Step 2: Run test to verify it fails**
 
 Run: `python3 skill/motioncomic/tests/test_textless_path.py`
-Expected: falha — `_title_clip` não tem param `audio`.
+Expected: falha — `_title_clip` nêo tem param `audio`.
 
 - [ ] **Step 3: Implement — `_title_clip` aceita `audio`**
 
-Em `skill/motioncomic/scripts/build_motion.py`, na função `_title_clip` (linha ~49), troque a assinatura `def _title_clip(text, out_mp4, secs=1.8):` por:
+Em `skill/motioncomic/scripts/build_motion.py`, na funçêo `_title_clip` (linha ~49), troque a assinatura `def _title_clip(text, out_mp4, secs=1.8):` por:
 
 ```python
 def _title_clip(text, out_mp4, secs=1.8, audio=None, voice="bella"):
 ```
 
-E troque a invocação do ffmpeg (linha ~62-67, a que usa `-f lavfi ... anullsrc`) por uma versão que, havendo `audio`, narra e ajusta a duração ao áudio:
+E troque a invocaçêo do ffmpeg (linha ~62-67, a que usa `-f lavfi ... anullsrc`) por uma versêo que, havendo `audio`, narra e ajusta a duraçêo ao áudio:
 
 ```python
     from tts import say, duration
@@ -615,9 +615,9 @@ E troque a invocação do ffmpeg (linha ~62-67, a que usa `-f lavfi ... anullsrc
     return out_mp4
 ```
 
-(Se o `_title_clip` atual já tiver `import` próprios de `tts`/`os`, não duplique — reuse os do topo do módulo. `W`, `H`, `FPS` já estão no escopo do módulo.)
+(Se o `_title_clip` atual já tiver `import` próprios de `tts`/`os`, nêo duplique — reuse os do topo do módulo. `W`, `H`, `FPS` já estêo no escopo do módulo.)
 
-- [ ] **Step 4: Implement — build_travel: gancho no intro, não na chamada da pág 0**
+- [ ] **Step 4: Implement — build_travel: gancho no intro, nêo na chamada da pág 0**
 
 Em `skill/motioncomic/scripts/build_travel.py`, o bloco do intro (linhas ~355-359) e a abertura (linha ~361-362). Troque:
 
@@ -675,7 +675,7 @@ git commit -m "feat(motioncomic): gancho narrado em t=0 sobre o card de abertura
 
 ---
 
-### Task 7: Wiring na serie + documentação (R1/R2/R3, parte final)
+### Task 7: Wiring na serie + documentaçêo (R1/R2/R3, parte final)
 
 **Files:**
 - Modify: `skill/serie/scripts/config.py:11` (estilo: `moldura`, `cor_destaque`)
@@ -699,7 +699,7 @@ def test_estilo_defaults_moldura_accent():
 - [ ] **Step 2: Run test to verify it fails**
 
 Run: `python3 skill/serie/tests/test_destino.py`
-Expected: KeyError/AssertionError — `moldura`/`cor_destaque` não existem.
+Expected: KeyError/AssertionError — `moldura`/`cor_destaque` nêo existem.
 
 - [ ] **Step 3: Implement — defaults de estilo em config.py**
 
@@ -712,7 +712,7 @@ Em `skill/serie/scripts/config.py`, linha 11, troque o dict `estilo` por:
 
 - [ ] **Step 4: Implement — config.yaml estilo**
 
-Em `skill/serie/config.yaml`, na seção `estilo`, acrescente:
+Em `skill/serie/config.yaml`, na seçêo `estilo`, acrescente:
 
 ```yaml
   moldura: dark                 # dark (frame fino escuro) | white (gutters brancos, look galeria)
@@ -721,7 +721,7 @@ Em `skill/serie/config.yaml`, na seção `estilo`, acrescente:
 
 - [ ] **Step 5: Implement — build_serie repassa kicker/moldura/accent**
 
-Os renderers têm assinatura `(ep, settings, destdir, base)` — **não** recebem `biblia`. Em vez de mudar assinaturas, injete o `kicker` no `settings` resolvido uma vez, e leia `moldura`/`cor_destaque` (que já vêm no resolve via estilo, Steps 3-4) dentro dos renderers.
+Os renderers têm assinatura `(ep, settings, destdir, base)` — **nêo** recebem `biblia`. Em vez de mudar assinaturas, injete o `kicker` no `settings` resolvido uma vez, e leia `moldura`/`cor_destaque` (que já vêm no resolve via estilo, Steps 3-4) dentro dos renderers.
 
 Em `skill/serie/scripts/build_serie.py`, logo após `s = resolve(biblia)` (linha ~171), insira:
 
@@ -763,7 +763,7 @@ por (acrescenta os três kwargs, mantendo `template_dir`):
                                  accent=settings.get("cor_destaque", "#b08900"))
 ```
 
-(Forma A — `video-slideshow` via `build_video` — não monta página, então não recebe `moldura`/`kicker`; o gancho da Forma A vem do `_title_clip` com áudio, Task 6.)
+(Forma A — `video-slideshow` via `build_video` — nêo monta página, entêo nêo recebe `moldura`/`kicker`; o gancho da Forma A vem do `_title_clip` com áudio, Task 6.)
 
 - [ ] **Step 6: Run test to verify it passes**
 
@@ -772,28 +772,28 @@ Expected: `OK`
 Run: `for t in skill/*/tests/test_*.py; do printf "%s " "$t"; python3 "$t"; done`
 Expected: todos `OK` (suíte verde, agora ≥21 testes).
 
-- [ ] **Step 7: Implement — documentação (A/B=formato, moldura, carrossel, gancho)**
+- [ ] **Step 7: Implement — documentaçêo (A/B=formato, moldura, carrossel, gancho)**
 
-Em `skill/motioncomic/SKILL.md`, acrescente perto do topo da seção das duas formas:
+Em `skill/motioncomic/SKILL.md`, acrescente perto do topo da seçêo das duas formas:
 
 ```markdown
-> **A/B é FORMATO, não narração.** Forma A = `video-slideshow` (slideshow, painéis
-> direto). Forma B = `video-pagina` (câmera sobre a página). A narração é uma faixa
+> **A/B é FORMATO, nêo narraçêo.** Forma A = `video-slideshow` (slideshow, painéis
+> direto). Forma B = `video-pagina` (câmera sobre a página). A narraçêo é uma faixa
 > fluente ÚNICA que serve A e B — nunca gere "duas narrações" para A/B.
 >
-> **Carrossel × vídeo.** O carrossel são as PÁGINAS (`pagina.png`, com texto), lidas
-> como quadrinho — não é vídeo. O vídeo (A e B) usa a arte SEM texto: a Forma A pega os
+> **Carrossel × vídeo.** O carrossel sêo as PÁGINAS (`pagina.png`, com texto), lidas
+> como quadrinho — nêo é vídeo. O vídeo (A e B) usa a arte SEM texto: a Forma A pega os
 > painéis direto; a Forma B viaja sobre `pagina-textless.png` (voz-off).
 >
-> **Gancho.** O vídeo abre em t=0 com a narração-gancho (`roteiro['abertura']`) sobre o
+> **Gancho.** O vídeo abre em t=0 com a narraçêo-gancho (`roteiro['abertura']`) sobre o
 > card do assunto.
 >
-> **Moldura.** A página tem duas molduras (`moldura=dark|white`) escolhidas por geração.
+> **Moldura.** A página tem duas molduras (`moldura=dark|white`) escolhidas por geraçêo.
 ```
 
 Em `skill/quadrinho/SKILL.md`, documente o param `moldura` (dark|white), o `kicker`/`accent` no cabeçalho, e que `build_pagina` emite `pagina.png` (com texto, p/ carrossel) **e** `pagina-textless.png` (p/ vídeo).
 
-Em `skill/serie/SKILL.md`, na seção de estilo/config, documente `moldura` e `cor_destaque`, e reforce A/B=formato (não confundir com voz).
+Em `skill/serie/SKILL.md`, na seçêo de estilo/config, documente `moldura` e `cor_destaque`, e reforce A/B=formato (nêo confundir com voz).
 
 - [ ] **Step 8: Commit**
 
@@ -809,20 +809,20 @@ git commit -m "feat(serie): repassa moldura/kicker/accent + docs A/B=formato/car
 **Spec coverage:**
 - R1 (moldura V2 + dark/white) → Tasks 2, 3, 7. ✓
 - R2 (página textless; A=painéis, B=textless, carrossel=com texto) → Tasks 4, 5; doc Task 7. ✓
-- R3 (A/B=formato doc; narração fluente única; gancho t=0) → Task 6 (timing) + Task 7 (docs). ✓
+- R3 (A/B=formato doc; narraçêo fluente única; gancho t=0) → Task 6 (timing) + Task 7 (docs). ✓
 - R4 (destino `~/projetos/output`) → Task 1. ✓
-- Pós-geração (P1-P3) — **fora deste plano** por decisão (plano separado). ✓
+- Pós-geraçêo (P1-P3) — **fora deste plano** por decisêo (plano separado). ✓
 
-**Placeholder scan:** sem TBD/TODO; todo passo tem código ou comando concreto. Pontos de "confirme lendo" (Task 7 Step 5) são verificações de escopo local, não placeholders de implementação — a edição alvo está dada.
+**Placeholder scan:** sem TBD/TODO; todo passo tem código ou comando concreto. Pontos de "confirme lendo" (Task 7 Step 5) sêo verificações de escopo local, nêo placeholders de implementaçêo — a ediçêo alvo está dada.
 
 **Type consistency:** `moldura`/`kicker`/`accent` têm os mesmos nomes e defaults (`"dark"`, `None`, `"#b08900"`) em `build_pagina`, `build_video_travel` e nas chamadas do `build_serie`. `_textless(page_png)` definido na Task 5 e usado lá mesmo. `fill(..., kicker=None)` casa com a chamada em `build_pagina`. CSS var `--gutter`/`--accent` injetada na Task 3 casa com o uso no CSS das Tasks 2.
 
-**Observação de interação (não bloqueia):** `FULLPAGE_FILL=0.88` (`build_travel.py:50`) existia para a borda `#111` não sumir na tarja preta; com o mat branco (R1) a prancha já tem margem clara — manter 0.88 é seguro; revisar para 1.0 fica como ajuste fino opcional pós-render, não tarefa.
+**Observaçêo de interaçêo (nêo bloqueia):** `FULLPAGE_FILL=0.88` (`build_travel.py:50`) existia para a borda `#111` nêo sumir na tarja preta; com o mat branco (R1) a prancha já tem margem clara — manter 0.88 é seguro; revisar para 1.0 fica como ajuste fino opcional pós-render, nêo tarefa.
 
 ---
 
-## Pré-requisitos de execução
+## Pré-requisitos de execuçêo
 
-- `inemaimg` em `localhost:8000` (Tasks 2-4 renderizam páginas com Chromium; a geração real de imagem usa o daemon, mas os testes injetam `fake_generate`/usam Chromium local — não precisam do flux).
-- `ffmpeg` no PATH (Tasks 5-6 montam clipes; os testes dessas tasks são de assinatura/caminho, não rodam ffmpeg).
+- `inemaimg` em `localhost:8000` (Tasks 2-4 renderizam páginas com Chromium; a geraçêo real de imagem usa o daemon, mas os testes injetam `fake_generate`/usam Chromium local — nêo precisam do flux).
+- `ffmpeg` no PATH (Tasks 5-6 montam clipes; os testes dessas tasks sêo de assinatura/caminho, nêo rodam ffmpeg).
 - Chromium (ms-playwright) para os testes de render do `quadrinho`.

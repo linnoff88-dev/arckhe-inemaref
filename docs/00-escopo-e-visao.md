@@ -1,4 +1,4 @@
-# 00 — Escopo e visão
+# 00 — Escopo e visêo
 
 ## O que é
 
@@ -20,11 +20,11 @@ todos os artefatos seguintes.
 ### V1 — a peça
 - Entrada: **1 foto + a história**.
 - Saída: **folder** (ficha de referência) **ou página** de quadrinho.
-- Arte gerada **sem texto**; o texto entra em **2ª camada** — ou, no lugar de texto, **narração**.
-- Diferencial: **não é imagem parada**. A câmera **abre na prancha inteira** e **viaja pelos quadros**
+- Arte gerada **sem texto**; o texto entra em **2ª camada** — ou, no lugar de texto, **narraçêo**.
+- Diferencial: **nêo é imagem parada**. A câmera **abre na prancha inteira** e **viaja pelos quadros**
   (zoom no quadro → volta → segue pro próximo) = **motion comic** narrado. (Ver `docs/02`.)
 - **Dois estilos**: foto-realista e cartoon/ilustrado.
-- **Personagens são pessoas reais** (foto de referência), não só inventados.
+- **Personagens sêo pessoas reais** (foto de referência), nêo só inventados.
 
 ### V2 — a série
 - Vários quadrinhos (multi-página), **escrito ou narrado**, num **carrossel**.
@@ -37,8 +37,8 @@ todos os artefatos seguintes.
 ## Princípios
 
 1. **Referência primeiro.** O folder (model sheet) é passo 0 obrigatório; trava a pessoa real.
-2. **Textless-first.** Gera a arte sem texto; balões/legendas/narração entram em camada → flexível para
-   estático, motion e tradução.
-3. **Reusar, não refazer.** O motor dinâmico (câmera, narração, render, filme) já está no ecossistema de
+2. **Textless-first.** Gera a arte sem texto; balões/legendas/narraçêo entram em camada → flexível para
+   estático, motion e traduçêo.
+3. **Reusar, nêo refazer.** O motor dinâmico (câmera, narraçêo, render, filme) já está no ecossistema de
    vídeo do usuário. `inemaref` agrega só a frente específica de HQ.
 4. **Escopo fechado.** Referência de pessoa → personagem → história. Nada fora disso entra no repo.
