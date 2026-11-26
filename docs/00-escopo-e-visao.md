@@ -2,7 +2,7 @@
 
 ## O que é
 
-`inemaref` é uma **fábrica de conteúdo a partir de referência de pessoa real**. O usuário entra com
+`ARCKHÉref` é uma **fábrica de conteúdo a partir de referência de pessoa real**. O usuário entra com
 **uma foto (pessoa real) + uma história** e o sistema produz artefatos onde **a mesma pessoa aparece
 consistente**: ficha → quadrinho → série → filme.
 
@@ -12,7 +12,7 @@ motivo do nome e o motivo de tudo viver num repo só — o núcleo (consistênci
 ## O nó que justifica o projeto
 
 HQ com IA sempre quebra no mesmo ponto: **manter o personagem igual** entre quadros, páginas e episódios.
-A aposta do `inemaref`: resolver isso de uma vez no **passo 0 (o folder)** e reusar essa referência em
+A aposta do `ARCKHÉref`: resolver isso de uma vez no **passo 0 (o folder)** e reusar essa referência em
 todos os artefatos seguintes.
 
 ## As três versões (roadmap)
@@ -40,5 +40,5 @@ todos os artefatos seguintes.
 2. **Textless-first.** Gera a arte sem texto; balões/legendas/narraçêo entram em camada → flexível para
    estático, motion e traduçêo.
 3. **Reusar, nêo refazer.** O motor dinâmico (câmera, narraçêo, render, filme) já está no ecossistema de
-   vídeo do usuário. `inemaref` agrega só a frente específica de HQ.
+   vídeo do usuário. `ARCKHÉref` agrega só a frente específica de HQ.
 4. **Escopo fechado.** Referência de pessoa → personagem → história. Nada fora disso entra no repo.

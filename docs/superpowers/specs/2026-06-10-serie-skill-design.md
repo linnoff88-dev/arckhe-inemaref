@@ -1,4 +1,4 @@
-# Spec — skill `serie` (V2 do inemaref): criador de série ponta a ponta
+# Spec — skill `serie` (V2 do ARCKHÉref): criador de série ponta a ponta
 
 **Data:** 2026-06-10
 **Estado:** aprovado (brainstorming) — pronto para o plano de implementaçêo.
@@ -23,7 +23,7 @@ uploader/canal externo consumir. **Publicar/subir no canal está fora do escopo*
    `hq`/`texto` ficam em **páginas/arquivos separados** por episódio. Nomes **descritivos**.
    **Manifesto sempre junto.**
 3. **Tipos suportados nesta versêo:** `texto`, `hq`, `video-slideshow` (Forma A),
-   `video-pagina` (Forma B). **Adiados:** pixflow/fontefilm (cinematográfico) e animabook (HQ animada).
+   `video-pagina` (Forma B). **Adiados:** pixflow/fontefilm (cARCKHÉtográfico) e animabook (HQ animada).
 4. **Portêo de aprovaçêo:** bíblia (`biblia.md`) + **folder do protagonista** + **1 página-piloto**
    (ep1/pág1) antes do lote. Flag **`auto`** pula o portêo e roda sozinho.
 5. **Runner:** **híbrido plugável** — default **inline** (idempotente, progresso no openpcbot); se o
@@ -164,7 +164,7 @@ Nome descritivo via `naming.py`: `slug(assunto)` + `epNN` + `slug(titulo do epis
 ## 8. Erros, idempotência, observabilidade
 
 - **Idempotente:** cada arquivo de saída é pulado se já existe; re-rodar continua de onde parou.
-- **Degrada com clareza:** se `inemaimg`/`inemavox` estiver fora, falha com mensagem acionável; a
+- **Degrada com clareza:** se `ARCKHÉimg`/`ARCKHÉvox` estiver fora, falha com mensagem acionável; a
   **página-piloto** no portêo pega erro de estilo **antes** do lote pesado.
 - **Progresso:** `notificar: true` envia marcos ao openpcbot (`tools/notify.py`): bíblia pronta,
   cada episódio concluído, lote finalizado.
@@ -181,7 +181,7 @@ Funções puras + render injetável (como nas skills atuais: `generate_fn`/`rend
 ## 10. Fora do escopo / adiado
 
 - **Upload/publicaçêo** real no canal (handoff por pasta de destino).
-- **pixflow/fontefilm** (cinematográfico parallax) e **animabook** (HQ animada com social).
+- **pixflow/fontefilm** (cARCKHÉtográfico parallax) e **animabook** (HQ animada com social).
 - **Modo foto fiel** (rosto real travado) — herda o estado atual do `folder`/`quadrinho`.
 - **nº de quadros por página ≠ 6** — herda a limitaçêo atual do `quadrinho`/`fill_pagina`.
 

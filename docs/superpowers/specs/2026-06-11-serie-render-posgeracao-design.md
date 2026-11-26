@@ -6,7 +6,7 @@ Status: design aprovado em conversa; pendente revisêo do spec antes do plano.
 
 ## Objetivo
 
-Dois blocos de melhoria na fábrica de séries do inemaref:
+Dois blocos de melhoria na fábrica de séries do ARCKHÉref:
 
 - **Bloco Render** — muda *o que sai* da geraçêo: moldura nova da página, página
   textless dedicada ao vídeo, narraçêo fluente única com gancho inicial, e o

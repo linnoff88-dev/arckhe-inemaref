@@ -1,12 +1,12 @@
 # Spec — Skill `folder` (ficha de referência / model sheet)
 
 **Data:** 2026-06-09
-**Repo:** `inemaref`
+**Repo:** `ARCKHÉref`
 **Status:** aprovado para planejamento
 
 ## 1. Objetivo
 
-Construir a skill `folder` — o **passo 0** do `inemaref`. A partir de **uma foto (pessoa real)**
+Construir a skill `folder` — o **passo 0** do `ARCKHÉref`. A partir de **uma foto (pessoa real)**
 OU **um texto (descriçêo/história do personagem)**, ela produz a **ficha de referência** (o *model
 sheet*): página editorial com retrato grande, personalidade, características, detalhes e a tira
 "DETALHES EM FOCO". Essa ficha é o **ativo central** travado que o `quadrinho` (e o resto do
@@ -25,7 +25,7 @@ Referência visual: `assets/exemplos/folder-*.png` (3 exemplos).
    - **Layout** = templates de página (HTML/CSS).
    - **Arte** = visual das imagens (foto-realista / cartoon).
    Escolhe-se layout **e** arte por geraçêo.
-3. **Motor padrêo: flux2-klein**, nos dois modos (texto e foto), via `inemaimg`.
+3. **Motor padrêo: flux2-klein**, nos dois modos (texto e foto), via `ARCKHÉimg`.
    - O motor é **trocável num único ponto de configuraçêo**.
    - **Fallback documentado:** `qwen-edit-2511` (tarefas `face-swap` / `multiple-angles`) para o
      modo foto, **se** o flux2-klein nêo fixar o rosto. Nêo implementar a troca agora — apenas
@@ -59,7 +59,7 @@ Referência visual: `assets/exemplos/folder-*.png` (3 exemplos).
    - **5 mini-retratos** ("detalhes em foco") em ângulos/poses/ações distintos.
    Todos no **estilo de arte** escolhido. Modo texto → T2I; modo foto → passar a foto como
    referência ao motor.
-3. **Gerar imagens** — chamar `inemaimg` `POST /generate` (HTTP local) com `model=flux2-klein`,
+3. **Gerar imagens** — chamar `ARCKHÉimg` `POST /generate` (HTTP local) com `model=flux2-klein`,
    `prompt`, e (modo foto) `images=[base64]`. Salvar 6 PNGs em `assets/`.
 4. **Montar `folder.html`** — carregar o template do `layout` escolhido e injetar as 6 imagens + os
    campos de texto da ficha.
@@ -70,7 +70,7 @@ Referência visual: `assets/exemplos/folder-*.png` (3 exemplos).
 ## 5. Estrutura de arquivos da skill
 
 ```
-inemaref/skill/
+ARCKHÉref/skill/
   folder/
     SKILL.md                 # a skill (instruções + invocaçêo do pipeline)
     templates/
@@ -131,9 +131,9 @@ aberto — resolvido aqui como um campo de texto.
 
 ## 9. Integraçêo externa
 
-- **`inemaimg`** — servidor local já existente. Endpoint `POST /generate`:
+- **`ARCKHÉimg`** — servidor local já existente. Endpoint `POST /generate`:
   `{ model, prompt, images?[base64], negative_prompt? }`. Confirmar host/porta no
-  `~/projetos/inemaimg/docker-compose.yml` na fase de plano.
+  `~/projetos/ARCKHÉimg/docker-compose.yml` na fase de plano.
 - **Render HTML→PNG** — browser headless (a definir no plano: Playwright/Puppeteer já disponível no
   ambiente, ou a skill `agent-browser`). Apenas screenshot de tamanho fixo; sem animaçêo.
 

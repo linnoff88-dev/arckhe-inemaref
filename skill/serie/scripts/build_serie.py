@@ -124,8 +124,8 @@ def _render_texto(ep, settings, destdir, base):
 
 
 def _qc_ligado(settings):
-    """QC por visao e OPT-IN (custo): liga com INEMAREF_QC=1 ou settings.qc_imagem."""
-    return bool(os.environ.get("INEMAREF_QC") or settings.get("qc_imagem"))
+    """QC por visao e OPT-IN (custo): liga com ARCKHÉREF_QC=1 ou settings.qc_imagem."""
+    return bool(os.environ.get("ARCKHÉREF_QC") or settings.get("qc_imagem"))
 
 
 def _qc_generate_fn(ep, settings):
@@ -191,7 +191,7 @@ _REGISTRY = {"texto": _render_texto, "hq": _render_hq,
 # (pagina) convivem na MESMA pasta da serie, com nomes distintos. A letra vem
 # ANTES do epNN: <serie>-a-ep01-<titulo>.mp4 / <serie>-b-ep01-<titulo>.mp4
 # (c reservado p/ um 3o formato FUTURO = Forma A + recurso de FILME, "a+filme":
-#  slideshow com tratamento cinematografico/parallax estilo pixflow).
+#  slideshow com tratamento cARCKHÉtografico/parallax estilo pixflow).
 _VIDEO_FORMA = {"video-slideshow": "a", "video-pagina": "b"}
 
 

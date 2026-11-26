@@ -1,5 +1,5 @@
 """Motion comic: para cada quadro gera imagem (textless cartoon), sobrepoe so
-balao/SFX, narra (inemavox) e da ZOOM no quadro durante a narracao (ffmpeg
+balao/SFX, narra (ARCKHÉvox) e da ZOOM no quadro durante a narracao (ffmpeg
 zoompan). Junta tudo num MP4 16:9. (docs/02 — a camera viaja pelos quadros.)"""
 import html as _h
 import json, os, subprocess, sys

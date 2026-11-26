@@ -4,21 +4,21 @@
 
 **Goal:** Build the `folder` skill — from a photo OR a text, produce a reference sheet (model sheet) as `folder.png` + editable `folder.html` + raw `assets/` + a locked `referencia.json`, using the **textless + layer** architecture (flux2-klein generates images, HTML/CSS carries layout+text, headless Chromium renders to PNG).
 
-**Architecture:** A Python pipeline (`build_folder.py`) wires small single-responsibility helpers: an `inemaimg` HTTP client, a fixed-slot HTML template filler, a Chromium screenshotter, and a `referencia.json` builder. Two layout templates (`editorial-revista`, `dossie`) × two art styles (`foto`, `cartoon`) are combinable. The image engine is isolated to one client call so it can be swapped (flux2-klein default → qwen-edit-2511 fallback) without touching the pipeline.
+**Architecture:** A Python pipeline (`build_folder.py`) wires small single-responsibility helpers: an `ARCKHÉimg` HTTP client, a fixed-slot HTML template filler, a Chromium screenshotter, and a `referencia.json` builder. Two layout templates (`editorial-revista`, `dossie`) × two art styles (`foto`, `cartoon`) are combinable. The image engine is isolated to one client call so it can be swapped (flux2-klein default → qwen-edit-2511 fallback) without touching the pipeline.
 
-**Tech Stack:** Python 3.12 (stdlib only: `urllib`, `base64`, `json`), headless Chromium (`~/.cache/ms-playwright/chromium-*/chrome-linux/chrome`), `inemaimg` local server at `http://localhost:8000`. Tests are dependency-free standalone scripts run with `python3`.
+**Tech Stack:** Python 3.12 (stdlib only: `urllib`, `base64`, `json`), headless Chromium (`~/.cache/ms-playwright/chromium-*/chrome-linux/chrome`), `ARCKHÉimg` local server at `http://localhost:8000`. Tests are dependency-free standalone scripts run with `python3`.
 
 ---
 
 ## File Structure
 
 ```
-inemaref/skill/folder/
+ARCKHÉref/skill/folder/
   SKILL.md                       # the skill: how Claude collects input + invokes the pipeline
   scripts/
     png_size.py                  # read PNG IHDR -> (width,height); no Pillow
     render.py                    # find_chromium() + render_html_to_png()
-    imgclient.py                 # generate() -> POST inemaimg /generate, save PNG
+    imgclient.py                 # generate() -> POST ARCKHÉimg /generate, save PNG
     artes.py                     # load_arte() from referencias/artes.json + build_prompts()
     fill_template.py             # fill() ficha+images -> html string (fixed slots)
     referencia.py                # build_referencia() + validate_referencia()
@@ -33,7 +33,7 @@ inemaref/skill/folder/
     test_referencia.py
     test_build_folder.py
     fixtures/ficha-exemplo.json
-inemaref/skill/referencias/
+ARCKHÉref/skill/referencias/
   artes.json                     # machine source: prompt fragments per art style
   artes.md                       # human doc explaining the art styles
   consistencia.md                # identity-locking rule (aparencia field)
@@ -47,12 +47,12 @@ Each test file ends with `if __name__ == "__main__":` running every test fn and 
 ## Task 0: Scaffolding
 
 **Files:**
-- Create: `inemaref/skill/folder/scripts/.keep`, `inemaref/skill/folder/tests/.keep`, `inemaref/skill/folder/templates/.keep`
+- Create: `ARCKHÉref/skill/folder/scripts/.keep`, `ARCKHÉref/skill/folder/tests/.keep`, `ARCKHÉref/skill/folder/templates/.keep`
 
 - [ ] **Step 1: Create directories**
 
 ```bash
-cd ~/projetos/inemaref
+cd ~/projetos/ARCKHÉref
 mkdir -p skill/folder/scripts skill/folder/tests/fixtures skill/folder/templates skill/referencias
 touch skill/folder/scripts/.keep skill/folder/tests/.keep
 ```
@@ -221,7 +221,7 @@ git commit -m "feat(folder): chromium html->png renderer"
 
 ---
 
-## Task 3: inemaimg client (`imgclient.py`)
+## Task 3: ARCKHÉimg client (`imgclient.py`)
 
 Isolated engine call — the **single swap point** (flux2-klein → qwen-edit-2511). Uses stdlib `urllib`.
 
@@ -288,7 +288,7 @@ def _b64_file(path):
 
 def generate(prompt, out_path, model="flux2-klein", width=None, height=None,
              images=None, negative_prompt=None, seed=None, base_url=BASE_URL):
-    """POST inemaimg /generate and save the returned PNG to out_path.
+    """POST ARCKHÉimg /generate and save the returned PNG to out_path.
 
     images: optional list of reference image file paths (used by edit models
     like qwen-edit-2511; flux2-klein may ignore them — that is the documented
@@ -319,14 +319,14 @@ Expected: `OK`
 
 - [ ] **Step 5: Live smoke (manual, skippable)**
 
-Run (only if inemaimg is up): `curl -s http://localhost:8000/health`
+Run (only if ARCKHÉimg is up): `curl -s http://localhost:8000/health`
 Expected: JSON with `"status"`/`loaded_model`. If down, the live e2e in Task 9 is what exercises the real call.
 
 - [ ] **Step 6: Commit**
 
 ```bash
 git add skill/folder/scripts/imgclient.py skill/folder/tests/test_imgclient.py
-git commit -m "feat(folder): inemaimg generate client (engine swap seam)"
+git commit -m "feat(folder): ARCKHÉimg generate client (engine swap seam)"
 ```
 
 ---
@@ -1100,14 +1100,14 @@ git commit -m "feat(folder): pipeline orchestrator (build_folder)"
 
 ## Task 9: Live end-to-end acceptance (real flux2-klein)
 
-The real generative run — exercises `inemaimg`. **Requires the inemaimg server up.** This is the minimal consistency experiment from `docs/04`, scoped to the folder.
+The real generative run — exercises `ARCKHÉimg`. **Requires the ARCKHÉimg server up.** This is the minimal consistency experiment from `docs/04`, scoped to the folder.
 
 **Files:** none (verification run; outputs land in `/tmp/folder-e2e/`)
 
 - [ ] **Step 1: Confirm the server is up**
 
 Run: `curl -s http://localhost:8000/health`
-Expected: JSON including `loaded_model`. If down, start inemaimg (`cd ~/projetos/inemaimg && docker compose up -d`) and wait for health.
+Expected: JSON including `loaded_model`. If down, start ARCKHÉimg (`cd ~/projetos/ARCKHÉimg && docker compose up -d`) and wait for health.
 
 - [ ] **Step 2: Run modo texto, editorial-revista, foto** (invented character)
 
@@ -1168,10 +1168,10 @@ The prose the agent reads when the skill triggers: how to collect input, write t
 ````markdown
 ---
 name: folder
-description: Cria a FICHA DE REFERENCIA (model sheet) de um personagem a partir de uma FOTO (pessoa real) ou de um TEXTO (descricao/historia). Saida = pagina editorial (folder.png) + folder.html editavel + assets/ (imagens cruas) + referencia.json travado. Use quando o usuario quiser "criar referencia", "ficha de personagem", "model sheet", "folder do personagem", ou der uma foto/historia e pedir a pagina de referencia do inemaref. Dois layouts (editorial-revista, dossie) x duas artes (foto, cartoon), combinaveis.
+description: Cria a FICHA DE REFERENCIA (model sheet) de um personagem a partir de uma FOTO (pessoa real) ou de um TEXTO (descricao/historia). Saida = pagina editorial (folder.png) + folder.html editavel + assets/ (imagens cruas) + referencia.json travado. Use quando o usuario quiser "criar referencia", "ficha de personagem", "model sheet", "folder do personagem", ou der uma foto/historia e pedir a pagina de referencia do ARCKHÉref. Dois layouts (editorial-revista, dossie) x duas artes (foto, cartoon), combinaveis.
 ---
 
-# Skill: folder — ficha de referencia (passo 0 do inemaref)
+# Skill: folder — ficha de referencia (passo 0 do ARCKHÉref)
 
 Arquitetura **textless + camada**: o flux2-klein gera so as imagens; o texto e o layout sao camada
 HTML/CSS renderizada pra PNG. Detalhes em `docs/superpowers/specs/2026-06-09-folder-skill-design.md`.
@@ -1204,7 +1204,7 @@ HTML/CSS renderizada pra PNG. Detalhes em `docs/superpowers/specs/2026-06-09-fol
        foto_origem="<caminho da foto ou None>")
    PY
    ```
-   (Pre-requisito: servidor `inemaimg` em `http://localhost:8000`.)
+   (Pre-requisito: servidor `ARCKHÉimg` em `http://localhost:8000`.)
 3. **Mostre** o `folder.png` ao usuario. Para ajustes de texto, edite `folder.html` e re-renderize
    com `skill/folder/scripts/render.py`. As imagens ficam em `assets/`; a referencia travada em
    `referencia.json` (consumida depois pela skill `quadrinho`).
@@ -1253,6 +1253,6 @@ git commit -m "docs: mark folder skill as built"
 
 ## Self-Review (done while writing)
 
-- **Spec coverage:** §2 architecture B → Tasks 5/8; §2 two style axes → Tasks 5/6 (layout) + Task 4 (arte); §3 inputs/auto-fill → Task 10 SKILL.md; §4 pipeline → Task 8; §5 file structure → all; §6 referencia.json → Task 7; §7 outputs → Task 8 integration test asserts all 4; §8 sizing → meta.json (Tasks 5/6) consumed in Task 8; §9 inemaimg + render → Tasks 2/3; §10 verification 2×2×2 → Task 9; §3 engine-swap seam → Task 3 + consistencia.md (Task 7). Covered.
+- **Spec coverage:** §2 architecture B → Tasks 5/8; §2 two style axes → Tasks 5/6 (layout) + Task 4 (arte); §3 inputs/auto-fill → Task 10 SKILL.md; §4 pipeline → Task 8; §5 file structure → all; §6 referencia.json → Task 7; §7 outputs → Task 8 integration test asserts all 4; §8 sizing → meta.json (Tasks 5/6) consumed in Task 8; §9 ARCKHÉimg + render → Tasks 2/3; §10 verification 2×2×2 → Task 9; §3 engine-swap seam → Task 3 + consistencia.md (Task 7). Covered.
 - **Placeholder scan:** every code step has full code; no TBD/TODO. The only deferred item (real qwen-edit swap) is explicitly out of scope per spec §11 and documented as a one-line change.
 - **Type consistency:** `build_folder(ficha, template_dir, arte, out_dir, modo, foto_origem, model, generate_fn, render_fn)` consistent across Task 8 def and Task 9/10 calls; `fill(template_dir, ficha, images)` consistent Tasks 5/6/8; `generate(prompt, out_path, model, width, height, images, negative_prompt, seed, base_url)` consistent Tasks 3/8; `build_prompts(ficha, arte)` Tasks 4/8; `build_referencia(ficha, modo, arte, retrato_ancora, foto_origem)` + `validate_referencia(ref)` Tasks 7/8. Image src is relative in `fill`; `build_folder` rewrites the CSS href to absolute `file://` so Chromium resolves it from the output dir while keeping `assets/` paths relative (co-located with folder.html). Consistent.

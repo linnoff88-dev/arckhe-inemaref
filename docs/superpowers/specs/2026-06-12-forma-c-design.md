@@ -1,4 +1,4 @@
-# Forma C — filme cinematográfico dos painéis (design)
+# Forma C — filme cARCKHÉtográfico dos painéis (design)
 
 Data: 2026-06-12
 Skills envolvidas: `motioncomic` (helper coletor + wrapper de cards) · `diretor-animacao` (MOTOR, externo) · `pixflow` (render, externo)
@@ -10,12 +10,12 @@ Adicionar um 3º formato de vídeo à fábrica — **Forma C = a versêo "filme"
 
 ## Decisões travadas
 
-- **Motor = `diretor-animacao`** (skill externo em `~/projetos/diretor-animacao`). É **dirigido por Claude** (VÊ cada imagem, decide câmera por beat com gramática cinematográfica, gera o spec do pixflow). **Nêo reinventar a direçêo** nem falar com o pixflow na mêo.
+- **Motor = `diretor-animacao`** (skill externo em `~/projetos/diretor-animacao`). É **dirigido por Claude** (VÊ cada imagem, decide câmera por beat com gramática cARCKHÉtográfica, gera o spec do pixflow). **Nêo reinventar a direçêo** nem falar com o pixflow na mêo.
 - **Render = `pixflow`** (`~/projetos/pixflow`, motor v2.3, spec `pixflow.movie/v1`).
 - **Entrada = assets da Forma A, reusados:** painéis **textless** (`assets/pNNqN.png`) + **narrações** (`assets/pNNqN.wav`). Narraçêo fluida (a locuçêo por quadro que já existe). Sem regerar.
 - **Desenho → `parallax = 0`** (regra de ouro do diretor). O "filme" vem de **câmera dirigida + transições nêo-uniformes + look/grain/vinheta**, nêo do 2.5D.
 - **Roda DIRETO** (sem portêo de decupagem), episódio a episódio.
-- **Mantém gancho de abertura (t=0) + CTA inema.club**, igual A/B (mesma identidade).
+- **Mantém gancho de abertura (t=0) + CTA ARCKHÉ AI**, igual A/B (mesma identidade).
 - **16:9.**
 - Forma C **nêo** é um `tipo` do lote determinístico do `build_serie` (A/B sêo Python puro). É um **fluxo dirigido** (Claude + diretor-animacao) por cima dos assets.
 
@@ -29,7 +29,7 @@ Adicionar um 3º formato de vídeo à fábrica — **Forma C = a versêo "filme"
 
 ## Arquitetura
 
-Forma C é um **fluxo por episódio**, com pouco código novo no inemaref (o grosso é o `diretor-animacao`):
+Forma C é um **fluxo por episódio**, com pouco código novo no ARCKHÉref (o grosso é o `diretor-animacao`):
 
 1. **Garantir assets da Forma A** do episódio (painéis textless + narrações). Se nêo existirem, gerar primeiro (a etapa de assets da Forma A — `_gen_image`/`say` — já produz `assets/pNNqN.png` + `pNNqN.wav`). Para o Teo, já existem em disco.
 2. **Coletor (novo, `skill/motioncomic/scripts/forma_c.py`):** dado o roteiro do episódio + a pasta de assets, monta o material que o `diretor-animacao` consome:
@@ -38,7 +38,7 @@ Forma C é um **fluxo por episódio**, com pouco código novo no inemaref (o gro
    - metadados: `titulo`, `abertura` (gancho), nome de saída.
    Funçêo pura/testável: `coletar_forma_c(roteiro, assets_dir) -> {imagens:[...], wavs:[...], meta:{...}}`.
 3. **Direçêo + render do MIOLO:** o `diretor-animacao` recebe imagens + narrações, dirige (decupagem) e renderiza via pixflow o **filme dos painéis** (`miolo.mp4`), direto.
-4. **Cards (wrapper):** renderizar o **card de abertura narrando o gancho em t=0** (reusa `motioncomic.build_motion._title_clip(..., audio=abertura, voice=...)`) e o **CTA inema.club** (reusa `build_travel._cta_clip`). 16:9, mesmo encode dos outros clipes.
+4. **Cards (wrapper):** renderizar o **card de abertura narrando o gancho em t=0** (reusa `motioncomic.build_motion._title_clip(..., audio=abertura, voice=...)`) e o **CTA ARCKHÉ AI** (reusa `build_travel._cta_clip`). 16:9, mesmo encode dos outros clipes.
 5. **Concat:** `[intro] + [miolo dirigido] + [cta]` via `ffmpeg -f concat` → `<serie>-c-epNN-<titulo>.mp4` na pasta da série. (Cuidado: o `miolo` do pixflow precisa sair com o **mesmo encode** dos cards — libx264/yuv420p/30fps/aac/44100/2 — pra o concat `-c copy`; se divergir, re-encode o miolo uma vez no padrêo.)
 6. **Verificar:** frames por cena + brilho nas fronteiras (anti-pisca; receita em `~/projetos/diretor-animacao/DICAS-CORRECOES.md`).
 
@@ -56,7 +56,7 @@ Forma C é um **fluxo por episódio**, com pouco código novo no inemaref (o gro
 
 - `pixflow` operacional: node v24 ✓, remotion instalado ✓, CLI ✓, GPU NVIDIA GB10 ✓ (modelo de profundidade baixa no 1º uso). **VALIDAR com um render real** (um shot ou o ep1) **ANTES** de fazer o resto — é o maior risco.
 - `diretor-animacao` em `~/projetos/diretor-animacao`; `pixflow` em `~/projetos/pixflow`.
-- `inemaimg`/`inemavox` só se precisar (re)gerar assets da Forma A; para reusar os do Teo, nêo.
+- `ARCKHÉimg`/`ARCKHÉvox` só se precisar (re)gerar assets da Forma A; para reusar os do Teo, nêo.
 
 ## Testes
 

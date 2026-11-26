@@ -1,4 +1,4 @@
-"""Narraçêo via daemon inemavox (Chatterbox-VC) — POST /tts/vc -> mp3 -> wav.
+"""Narraçêo via daemon ARCKHÉvox (Chatterbox-VC) — POST /tts/vc -> mp3 -> wav.
 
 Antes de chegar ao TTS o texto passa por uma REVISAO leve (`revisar_narracao`):
 colapsa espacos, garante pontuacao final (prosodia/entonacao) e aplica o LEXICO
@@ -9,9 +9,9 @@ revisar o roteiro antes de gerar a voz.
 """
 import json, os, re, subprocess, urllib.request, urllib.error
 
-DAEMON = os.environ.get("INEMAVOX_TTS_URL", "http://127.0.0.1:7860")
+DAEMON = os.environ.get("ARCKHÉVOX_TTS_URL", "http://127.0.0.1:7860")
 _LEXICO_PATH = os.environ.get(
-    "INEMAVOX_LEXICO",
+    "ARCKHÉVOX_LEXICO",
     os.path.join(os.path.dirname(os.path.realpath(__file__)), "pronuncias.json"))
 _lexico_cache = None
 _FIM_FRASE = ".!?…:;)\"'"

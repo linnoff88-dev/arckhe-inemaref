@@ -1,10 +1,10 @@
 ---
-name: inemaref-serie
-requires: [inemaref-folder, inemaref-quadrinho, inemaref-motioncomic, inemaref-referencias]
-description: Cria uma SERIE completa a partir de um ASSUNTO — escreve a BIBLIA (premissa, protagonista com folder, elenco, estilo, outline de episodios), e apos aprovacao gera todos os EPISODIOS e suas paginas em texto / HQ / video, reusando folder, quadrinho e motioncomic, largando os arquivos nomeados + manifesto.json numa pasta de destino. Use quando o usuario quiser "criar uma serie", "transformar um assunto numa serie", "episodios de um canal", "biblia da serie", "serie de quadrinhos/HQ/video sobre X". Portao de aprovacao na biblia (flag auto pula). V2 do inemaref.
+name: ARCKHÉref-serie
+requires: [ARCKHÉref-folder, ARCKHÉref-quadrinho, ARCKHÉref-motioncomic, ARCKHÉref-referencias]
+description: Cria uma SERIE completa a partir de um ASSUNTO — escreve a BIBLIA (premissa, protagonista com folder, elenco, estilo, outline de episodios), e apos aprovacao gera todos os EPISODIOS e suas paginas em texto / HQ / video, reusando folder, quadrinho e motioncomic, largando os arquivos nomeados + manifesto.json numa pasta de destino. Use quando o usuario quiser "criar uma serie", "transformar um assunto numa serie", "episodios de um canal", "biblia da serie", "serie de quadrinhos/HQ/video sobre X". Portao de aprovacao na biblia (flag auto pula). V2 do ARCKHÉref.
 ---
 
-# Skill: serie — criador de serie ponta a ponta (passo 4 do inemaref)
+# Skill: serie — criador de serie ponta a ponta (passo 4 do ARCKHÉref)
 
 O Claude e o CEREBRO (escreve a biblia e os roteiros); o Python (`scripts/build_serie.py`) e o
 ORQUESTRADOR determinista que renderiza reusando `folder`/`quadrinho`/`motioncomic`. Defaults em
@@ -69,7 +69,7 @@ paineis, sem perder o canon; o derivado fica em `<ep>-referencias.json`):
   bate um nome vira a aparencia efetiva.
 - **`cenario_padrao`**: ancora de mundo do episodio (ex.: `"riacho na mata, luz dourada"`) — dobrada no
   fim de cada `prompt` p/ travar o lugar (**riacho != praia**).
-- **QC da imagem (opcional, custo):** ligando **`INEMAREF_QC=1`** (+ `ANTHROPIC_API_KEY`), cada painel
+- **QC da imagem (opcional, custo):** ligando **`ARCKHÉREF_QC=1`** (+ `ANTHROPIC_API_KEY`), cada painel
   e revisado por **visao** (bate personagem? cenario certo? anatomia ok?) e **regerado** ao reprovar
   (ate `qc_tentativas`, default 3); reprovou tudo -> `flag` em `<img>.qc.json` e segue. **Desativado por
   padrao** (sem custo, comportamento inalterado).
@@ -88,7 +88,7 @@ Saida em `<destino>/<id>/`: arquivos nomeados (`<assunto>-epNN-<titulo>.*`) + `m
 Idempotente (re-rodar continua de onde parou). Progresso no openpcbot quando `notificar: true`.
 
 ## Pre-requisitos
-`inemaimg` em `localhost:8000` (imagem). Para `video-*`: `inemavox` em `127.0.0.1:7860` (TTS) + ffmpeg.
+`ARCKHÉimg` em `localhost:8000` (imagem). Para `video-*`: `ARCKHÉvox` em `127.0.0.1:7860` (TTS) + ffmpeg.
 `config.yaml` traz os defaults; edite-o p/ mudar arte/tipo/numeros/destino globais.
 
 ## Tipos -> entrega
@@ -119,9 +119,9 @@ e repassa `moldura`/`kicker`/`accent` para `build_pagina` (HQ) e `build_video_tr
 Para sobrescrever numa biblia especifica: adicione `"estilo": {"moldura": "white", "cor_destaque": "#c04000"}` na `biblia.json`.
 
 ## Help
-Se o usuario digitar `/inemaref-serie help`, responda com este resumo:
+Se o usuario digitar `/ARCKHÉref-serie help`, responda com este resumo:
 - **O que faz:** cria uma serie completa a partir de um assunto — escreve a biblia (premissa, protagonista, elenco, estilo, outline), e apos aprovacao gera todos os episodios em texto/HQ/video + manifesto.json.
 - **Entrada:** um assunto (obrigatorio) + config opcional (`tipo`, `arte`, `modelo_pagina`, `n_episodios`, `n_paginas`, `destino`, `auto`); o que faltar cai no `config.yaml`.
 - **Uso:** monte `biblia.json` (+ piloto), rode `build_biblia(b, piloto=...)` para aprovacao, depois `build_serie(b, eps, auto=True)` em `skill/serie/scripts`.
-- **Depende de:** inemaref-folder, inemaref-quadrinho, inemaref-motioncomic, inemaref-referencias.
-- **Pre-requisitos:** `inemaimg` em `localhost:8000`; para `video-*` tambem `inemavox` em `127.0.0.1:7860` (TTS) + ffmpeg.
+- **Depende de:** ARCKHÉref-folder, ARCKHÉref-quadrinho, ARCKHÉref-motioncomic, ARCKHÉref-referencias.
+- **Pre-requisitos:** `ARCKHÉimg` em `localhost:8000`; para `video-*` tambem `ARCKHÉvox` em `127.0.0.1:7860` (TTS) + ffmpeg.

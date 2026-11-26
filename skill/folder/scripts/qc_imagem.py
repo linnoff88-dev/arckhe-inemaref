@@ -6,8 +6,8 @@ regenera com outra seed (ate `tentativas`); reprovou tudo -> grava `<out>.qc.jso
 e SEGUE (flag, nao trava a serie). Sem `judge` -> comporta-se EXATAMENTE como
 antes (uma geracao, sem revisao) = o default.
 
-Ativar (opt-in): `INEMAREF_QC=1` + `ANTHROPIC_API_KEY` (o backend `judge_visao`
-usa um modelo de visao barato; veja `INEMAREF_QC_MODEL`).
+Ativar (opt-in): `ARCKHÉREF_QC=1` + `ANTHROPIC_API_KEY` (o backend `judge_visao`
+usa um modelo de visao barato; veja `ARCKHÉREF_QC_MODEL`).
 """
 import base64
 import json
@@ -18,8 +18,8 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import imgclient  # noqa: E402
 
-QC_MODEL = os.environ.get("INEMAREF_QC_MODEL", "claude-haiku-4-5")
-QC_URL = os.environ.get("INEMAREF_QC_URL", "https://api.anthropic.com/v1/messages")
+QC_MODEL = os.environ.get("ARCKHÉREF_QC_MODEL", "claude-haiku-4-5")
+QC_URL = os.environ.get("ARCKHÉREF_QC_URL", "https://api.anthropic.com/v1/messages")
 
 _NEG_ANATOMIA = "bad anatomy, extra fingers, deformed hands, extra limbs, fused fingers"
 
@@ -77,7 +77,7 @@ _INSTRU = (
 def judge_visao(img_path, ref, esperado, *, model=None, url=None, api_key=None):
     """Backend REAL (opt-in): Claude VE a imagem e devolve o veredito estruturado.
     Requer ANTHROPIC_API_KEY (sem chave -> erro claro). Custa -> use so com
-    INEMAREF_QC=1."""
+    ARCKHÉREF_QC=1."""
     key = api_key or os.environ.get("ANTHROPIC_API_KEY")
     if not key:
         raise RuntimeError("judge_visao requer ANTHROPIC_API_KEY (QC por visao nao configurado)")

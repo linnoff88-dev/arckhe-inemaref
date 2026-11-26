@@ -24,12 +24,12 @@ Resultado: a HQ vira **vídeo dinâmico** — um *motion comic* narrado.
    onde as coordenadas já sêo conhecidas).
 2. **Arte sem texto** — para a narraçêo casar e para os balões entrarem em camada quando quiser texto.
 3. **Timing por quadro** — duraçêo de cada parada = duraçêo da narraçêo daquele quadro (timestamps).
-4. **Profundidade opcional** — parallax 2.5D dentro de cada quadro dá premium (camada cinema do `pixflow`).
+4. **Profundidade opcional** — parallax 2.5D dentro de cada quadro dá premium (camada cARCKHÉ do `pixflow`).
 
 ## Onde isso já existe
 
 - Câmera (pan/zoom/parallax) + profundidade → **pixflow**.
-- Narraçêo + timestamps por trecho → **inemavox** + **videoprodutor**.
+- Narraçêo + timestamps por trecho → **ARCKHÉvox** + **videoprodutor**.
 - Render final em vídeo (16:9 / 9:16) → **videoprodutor** / Remotion.
 
 Ver `docs/05`. O motion comic é, na prática, o `videoprodutor` com um **preset "quadrinho"**: o fundo é a

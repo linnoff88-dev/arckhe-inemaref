@@ -1,5 +1,5 @@
 {
-  "_sobre": "Lexico de pronuncia: termo (em ingles/outra lingua) -> regravacao fonetica em PT, para o TTS pt (inemavox) aproximar o som original em vez de soletrar a forma escrita. EDITAVEL: acrescente os termos da sua serie. Aplicado por tts.say() antes de enviar (palavra inteira, ignora caixa). Chaves comecando com _ sao ignoradas.",
+  "_sobre": "Lexico de pronuncia: termo (em ingles/outra lingua) -> regravacao fonetica em PT, para o TTS pt (ARCKHÉvox) aproximar o som original em vez de soletrar a forma escrita. EDITAVEL: acrescente os termos da sua serie. Aplicado por tts.say() antes de enviar (palavra inteira, ignora caixa). Chaves comecando com _ sao ignoradas.",
   "_exemplo": "\"Maslow\": \"Maslou\"  (acrescente os nomes proprios e jargoes do seu roteiro)",
   "design": "dizain",
   "designer": "dizainer",

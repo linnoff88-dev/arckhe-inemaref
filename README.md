@@ -1,6 +1,6 @@
-ï»¿# inemaref ê¢â¬â fêÂ¡brica de conteêÂºdo a partir de referêÂªncia
+ï»¿# ARCKHÉref ê¢â¬â fêÂ¡brica de conteêÂºdo a partir de referêÂªncia
 
-> **Escopo (lêÂª isto primeiro):** `inemaref` êÂ© uma **fêÂ¡brica de conteêÂºdo a partir de uma referêÂªncia de pessoa real**.
+> **Escopo (lêÂª isto primeiro):** `ARCKHÉref` êÂ© uma **fêÂ¡brica de conteêÂºdo a partir de uma referêÂªncia de pessoa real**.
 > Entro com **uma foto + uma histêÂ³ria** ê¢â â saem artefatos com a **mesma pessoa consistente**:
 > **ficha de personagem (folder) ê¢â â pêÂ¡gina de quadrinho ê¢â â sêÂ©rie/episêÂ³dios ê¢â â filme.**
 > O **ativo central êÂ© a referêÂªncia** (a pessoa real travada) ê¢â¬â ela atravessa todos os artefatos. Por isso
@@ -48,9 +48,9 @@ O `motioncomic` entrega vêÂ­deo em **formas**, nomeadas no arquivo como `<s
 
 - **Forma A ê¢â¬â slideshow** (ê¢Åâ¦): uma imagem (textless) por vez, push-in + narraêÂ§êÂ£o voz-off; balêÂ£o/SFX opcionais na imagem.
 - **Forma B ê¢â¬â cêÂ¢mera sobre a pêÂ¡gina** (ê¢Åâ¦): monta a prancha real e a cêÂ¢mera viaja sobre a cêÂ³pia **textless** (voz-off), mergulhando em cada quadro.
-- **Forma C ê¢â¬â filme cinematogrêÂ¡fico** (ê°Å¸âÅ planejada): a versêÂ£o "filme" dos painêÂ©is. **Reusa o skill externo `diretor-animacao` como MOTOR** ê¢â¬â nêÂ£o reinventamos a direêÂ§êÂ£o nem falamos com o pixflow na mêÂ£o.
+- **Forma C ê¢â¬â filme cARCKHÉtogrêÂ¡fico** (ê°Å¸âÅ planejada): a versêÂ£o "filme" dos painêÂ©is. **Reusa o skill externo `diretor-animacao` como MOTOR** ê¢â¬â nêÂ£o reinventamos a direêÂ§êÂ£o nem falamos com o pixflow na mêÂ£o.
 
-**Como a Forma C funciona (decisêÂ£o registrada):** reaproveita os **painêÂ©is textless + as narraêÂ§êÂµes** jêÂ¡ gerados pela Forma A (sem regerar imagem nem voz) e os entrega ao `diretor-animacao`, que **VêÅ ** cada imagem, **DECIDE** a cêÂ¢mera por quadro seguindo gramêÂ¡tica cinematogrêÂ¡fica (18 movimentos + framing `from/to`, transiêÂ§êÂµes **nêÂ£o-uniformes**, curva de 3 atos, multi-shot em imagens ricas), aplica **look/grain/vinheta** e renderiza via **pixflow**. Para **desenho/ilustraêÂ§êÂ£o** (nosso caso), **`parallax = 0`** (regra de ouro do diretor) ê¢â¬â o "filme" vem da **cêÂ¢mera dirigida + transiêÂ§êÂµes + look**, nêÂ£o do 2.5D. Numa sêÂ©rie, roda **direto** (sem portêÂ£o de decupagem) episêÂ³dio a episêÂ³dio.
+**Como a Forma C funciona (decisêÂ£o registrada):** reaproveita os **painêÂ©is textless + as narraêÂ§êÂµes** jêÂ¡ gerados pela Forma A (sem regerar imagem nem voz) e os entrega ao `diretor-animacao`, que **VêÅ ** cada imagem, **DECIDE** a cêÂ¢mera por quadro seguindo gramêÂ¡tica cARCKHÉtogrêÂ¡fica (18 movimentos + framing `from/to`, transiêÂ§êÂµes **nêÂ£o-uniformes**, curva de 3 atos, multi-shot em imagens ricas), aplica **look/grain/vinheta** e renderiza via **pixflow**. Para **desenho/ilustraêÂ§êÂ£o** (nosso caso), **`parallax = 0`** (regra de ouro do diretor) ê¢â¬â o "filme" vem da **cêÂ¢mera dirigida + transiêÂ§êÂµes + look**, nêÂ£o do 2.5D. Numa sêÂ©rie, roda **direto** (sem portêÂ£o de decupagem) episêÂ³dio a episêÂ³dio.
 
 **Por que NêÆO os outros skills de vêÂ­deo do ecossistema, aqui:**
 - **`videoprodutor`** ê¢â¬â orquestrador amplo (link/assunto ê¢â â vêÂ­deo do zero: plano + imagem + voz + render). Redundante para a Forma C: jêÂ¡ temos painêÂ©is textless e voz prontos; falta sêÂ³ a **direêÂ§êÂ£o** ê¢â¬â papel do `diretor-animacao`.
@@ -60,7 +60,7 @@ O `motioncomic` entrega vêÂ­deo em **formas**, nomeadas no arquivo como `<s
 ## Como usar
 
 Cada skill êÂ© um pipeline Python rodado da raiz do repo; a saêÂ­da cai em `output/<id>/` (gitignorado).
-PrêÂ©-requisitos: `inemaimg` (flux2-klein) em `localhost:8000`; para vêÂ­deo, `inemavox` em `127.0.0.1:7860`; e `ffmpeg`/Chromium.
+PrêÂ©-requisitos: `ARCKHÉimg` (flux2-klein) em `localhost:8000`; para vêÂ­deo, `ARCKHÉvox` em `127.0.0.1:7860`; e `ffmpeg`/Chromium.
 
 ```python
 # 1) referêÂªncia (folder)
@@ -86,41 +86,41 @@ Cada `skill/<nome>/SKILL.md` traz a entrada esperada (schema do JSON) e os detal
 
 ## Instalar como skills (Claude Code)
 
-As skills sêÂ£o **instaladas individualmente** em `~/.claude/skills/` por **symlink** apontando pro `skill/<nome>` do repo, com **nome prefixado `inemaref-<nome>`** (evita conflito com skills de nome genêÂ©rico; o diretêÂ³rio no repo continua `skill/<nome>`).
+As skills sêÂ£o **instaladas individualmente** em `~/.claude/skills/` por **symlink** apontando pro `skill/<nome>` do repo, com **nome prefixado `ARCKHÉref-<nome>`** (evita conflito com skills de nome genêÂ©rico; o diretêÂ³rio no repo continua `skill/<nome>`).
 
 ### 1. PrêÂ©-requisitos
 - **Python 3.10+** com `pyyaml`, `opencv-python`, `numpy` (`pip install pyyaml opencv-python numpy`).
 - **ffmpeg** e **Chromium** (o render HTMLê¢â âPNG acha o Chromium do Playwright/sistema; ou defina `CHROMIUM_BIN`).
-- **ServiêÂ§os locais** (conforme o que for usar): `inemaimg` (flux2-klein) em `http://localhost:8000` para imagem; `inemavox` em `http://127.0.0.1:7860` para voz (TTS) nos tipos de vêÂ­deo.
-- O **repo clonado** em algum lugar ê¢â¬â ex.: `~/projetos/inemaref`.
+- **ServiêÂ§os locais** (conforme o que for usar): `ARCKHÉimg` (flux2-klein) em `http://localhost:8000` para imagem; `ARCKHÉvox` em `http://127.0.0.1:7860` para voz (TTS) nos tipos de vêÂ­deo.
+- O **repo clonado** em algum lugar ê¢â¬â ex.: `~/projetos/ARCKHÉref`.
 
 ### 2. Instalar (symlinks)
 ```bash
-REPO=~/projetos/inemaref            # caminho do repo clonado
+REPO=~/projetos/ARCKHÉref            # caminho do repo clonado
 for x in referencias folder quadrinho motioncomic serie; do
-  ln -sfn "$REPO/skill/$x" ~/.claude/skills/inemaref-$x
+  ln -sfn "$REPO/skill/$x" ~/.claude/skills/ARCKHÉref-$x
 done
 # (opcional) atalho de descoberta ê¢â¬â util se rodar fora da arvore do repo:
-export INEMAREF_HOME="$REPO"        # ponha no seu ~/.bashrc para persistir
+export ARCKHÉREF_HOME="$REPO"        # ponha no seu ~/.bashrc para persistir
 ```
-Instale **sêÂ³ as que quiser** ê¢â¬â mas respeite as **dependêÂªncias** (cada skill acha as irmêÂ£s em `~/.claude/skills/inemaref-<x>` por descoberta):
+Instale **sêÂ³ as que quiser** ê¢â¬â mas respeite as **dependêÂªncias** (cada skill acha as irmêÂ£s em `~/.claude/skills/ARCKHÉref-<x>` por descoberta):
 
 | skill | depende de |
 |---|---|
-| `inemaref-folder` | `inemaref-referencias` |
-| `inemaref-quadrinho` | `inemaref-folder`, `inemaref-referencias` |
-| `inemaref-motioncomic` | `inemaref-folder`, `inemaref-quadrinho`, `inemaref-referencias` |
-| `inemaref-serie` | `inemaref-folder`, `inemaref-quadrinho`, `inemaref-motioncomic`, `inemaref-referencias` |
+| `ARCKHÉref-folder` | `ARCKHÉref-referencias` |
+| `ARCKHÉref-quadrinho` | `ARCKHÉref-folder`, `ARCKHÉref-referencias` |
+| `ARCKHÉref-motioncomic` | `ARCKHÉref-folder`, `ARCKHÉref-quadrinho`, `ARCKHÉref-referencias` |
+| `ARCKHÉref-serie` | `ARCKHÉref-folder`, `ARCKHÉref-quadrinho`, `ARCKHÉref-motioncomic`, `ARCKHÉref-referencias` |
 
 ### 3. Verificar
 ```bash
-ls -la ~/.claude/skills/inemaref-*          # devem ser symlinks pro repo
-python3 -c "import sys; sys.path.insert(0,'$HOME/.claude/skills/inemaref-serie/scripts'); import build_serie; print('OK')"
+ls -la ~/.claude/skills/ARCKHÉref-*          # devem ser symlinks pro repo
+python3 -c "import sys; sys.path.insert(0,'$HOME/.claude/skills/ARCKHÉref-serie/scripts'); import build_serie; print('OK')"
 ```
 
-Cada skill responde a **`/inemaref-<nome> help`** (folder, quadrinho, motioncomic, serie) com o resumo de uso e opêÂ§êÂµes.
+Cada skill responde a **`/ARCKHÉref-<nome> help`** (folder, quadrinho, motioncomic, serie) com o resumo de uso e opêÂ§êÂµes.
 
-> **Erro de referêÂªncia** ao usar uma skill sozinha = uma dependêÂªncia nêÂ£o encontrada (ex.: `folder`/`referencias`). SoluêÂ§êÂ£o: instale a skill irmêÂ£ (tabela acima) **ou** `export INEMAREF_HOME=<caminho-do-repo>`.
+> **Erro de referêÂªncia** ao usar uma skill sozinha = uma dependêÂªncia nêÂ£o encontrada (ex.: `folder`/`referencias`). SoluêÂ§êÂ£o: instale a skill irmêÂ£ (tabela acima) **ou** `export ARCKHÉREF_HOME=<caminho-do-repo>`.
 
 ## Documentos
 
@@ -129,7 +129,7 @@ Cada skill responde a **`/inemaref-<nome> help`** (folder, quadrinho, motioncomi
 - [`docs/02-motion-comic.md`](docs/02-motion-comic.md) ê¢â¬â a cêÂ¢mera que abre na prancha e viaja pelos quadros + narraêÂ§êÂ£o.
 - [`docs/03-decisao-painel-a-painel.md`](docs/03-decisao-painel-a-painel.md) ê¢â¬â por que gerar quadro-a-quadro (caminho B), nêÂ£o a pêÂ¡gina num shot.
 - [`docs/04-consistencia-pessoa-real.md`](docs/04-consistencia-pessoa-real.md) ê¢â¬â o nêÂ³ têÂ©cnico; Nano Banana êâ flux2-klein; o experimento a rodar.
-- [`docs/05-reuso-ecossistema.md`](docs/05-reuso-ecossistema.md) ê¢â¬â pixflow / videoprodutor / mdd / inemavox / inemaimg jêÂ¡ fazem ~80%.
+- [`docs/05-reuso-ecossistema.md`](docs/05-reuso-ecossistema.md) ê¢â¬â pixflow / videoprodutor / mdd / ARCKHÉvox / ARCKHÉimg jêÂ¡ fazem ~80%.
 
 ## Exemplos
 
@@ -157,7 +157,7 @@ Esquema **`v1.<recurso>.<bug>`** ê¢â¬â `major` fixo em **1** (linha V
   - `[recurso]` `build_video_travel`/`build_video`/`_gen_image` passam a aceitar `generate_fn`; o `serie` injeta o QC (opt-in) tambêÂ©m nos vêÂ­deos (Formas A/B), nêÂ£o sêÂ³ na HQ ê¢â¬â fecha o follow-up de `v1.04.001`. Default off = inalterado.
 - **`v1.04.001`** ê¢â¬â 2026-06-13 ê¢â¬â coerêÂªncia de imagem (personagem/bêÂ­blia + anatomia) e referêÂªncia por episêÂ³dio.
   - `[recurso]` **ReferêÂªncia efetiva por episêÂ³dio** ê¢â¬â quando um episêÂ³dio muda algo de um personagem/objeto canêÂ´nico (outra roupa, **uniforme**, estado) ou define um cenêÂ¡rio prêÂ³prio (`cenario_padrao`: estêÂ¡ no **riacho**, nêÂ£o na praia), o `serie` deriva `aparêÂªncia efetiva = canon da bêÂ­blia + delta do episêÂ³dio` (`variacoes`) e aplica em **todos** os painêÂ©is ê¢â¬â mantendo o canon. Persistido em `<ep>-referencias.json`. MêÂ³dulos: `folder/referencia.referencia_efetiva`, `serie/referencia_ep`.
-  - `[recurso]` **QC da imagem por visêÂ£o (DESATIVADO por padrêÂ£o ê¢â¬â custo)** ê¢â¬â `folder/qc_imagem.gerar_revisado`: apêÂ³s gerar, **Claude vêÂª** e checa **personagem/cenêÂ¡rio/anatomia**; reprovou ê¢â â regenera (nova seed, atêÂ© N); reprovou tudo ê¢â â `flag` + `<img>.qc.json` e segue. Ativar: `INEMAREF_QC=1` (+ `ANTHROPIC_API_KEY`). Default off = comportamento inalterado.
+  - `[recurso]` **QC da imagem por visêÂ£o (DESATIVADO por padrêÂ£o ê¢â¬â custo)** ê¢â¬â `folder/qc_imagem.gerar_revisado`: apêÂ³s gerar, **Claude vêÂª** e checa **personagem/cenêÂ¡rio/anatomia**; reprovou ê¢â â regenera (nova seed, atêÂ© N); reprovou tudo ê¢â â `flag` + `<img>.qc.json` e segue. Ativar: `ARCKHÉREF_QC=1` (+ `ANTHROPIC_API_KEY`). Default off = comportamento inalterado.
 - **`v1.02.001`** ê¢â¬â 2026-06-13 ê¢â¬â revisêÂ£o da `motioncomic` (Formas B/C + narraêÂ§êÂ£o).
   - `[recurso]` **NarraêÂ§êÂ£o revisada antes do TTS** ê¢â¬â lêÂ©xico de pronêÂºncia editêÂ¡vel (`skill/motioncomic/scripts/pronuncias.json`: termo em inglêÂªs/outra lêÂ­ngua ê¢â â fonêÂ©tica PT) + normalizaêÂ§êÂ£o (espaêÂ§os/pontuaêÂ§êÂ£o) dentro de `tts.say`; lint opcional `tts.revisar_ortografia` (sinaliza acentuaêÂ§êÂ£o/pontuaêÂ§êÂ£o, nêÂ£o corrige).
   - `[recurso]` **Forma C dirigida com aêÂ§êÂ£o** ê¢â¬â `forma-c.json` passa a carregar `meta.direcao` (`energia` por gêÂªnero/tom + nota que instrui multi-shot 2ê¢â¬â4 por painel, `crash_zoom`/`whip_pan`, closes diretos via `framing.at`, `parallax 0`).

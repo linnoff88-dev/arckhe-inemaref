@@ -1,10 +1,10 @@
 ---
-name: inemaref-quadrinho
-requires: [inemaref-folder, inemaref-referencias]
+name: ARCKHÉref-quadrinho
+requires: [ARCKHÉref-folder, ARCKHÉref-referencias]
 description: Monta uma PAGINA de quadrinho/manga a partir de uma HISTORIA (e, opcionalmente, da referencia.json de um personagem do folder). Gera 6 quadros textless (estilo manga p&b) e poe narracao, baloes de fala e SFX como camada por cima, renderizando pra PNG. Use quando o usuario quiser "fazer quadrinho", "pagina de manga", "transformar a historia em HQ", "quadrinizar", "comic page". Dois modelos de pagina: grade-uniforme (todos os quadros iguais) e manga-dinamico (tamanhos diferentes).
 ---
 
-# Skill: quadrinho — pagina de HQ/manga (passo 2 do inemaref)
+# Skill: quadrinho — pagina de HQ/manga (passo 2 do ARCKHÉref)
 
 Mesma arquitetura **textless + camada** do `folder`: o motor de imagem gera so os **quadros**
 (textless); **narracao, baloes e SFX** sao camada HTML/CSS renderizada pra PNG. Reusa os helpers
@@ -36,7 +36,7 @@ testados do folder (`imgclient`, `render`, `png_size`, `artes`).
        # out_dir default = "output" (raiz do repo, gitignorado)
    PY
    ```
-   (Pre-requisito: servidor `inemaimg` em `http://localhost:8000`.)
+   (Pre-requisito: servidor `ARCKHÉimg` em `http://localhost:8000`.)
 3. **Mostre** o `pagina.png`. Saida em `output/<id>/`: `pagina.png`, `pagina.html` (editavel — texto
    e camada real), `assets/` (6 quadros crus), `roteiro.json`.
 
@@ -63,9 +63,9 @@ Estilo `manga` (p&b, screentone) em `skill/referencias/artes.json`. Motor padrao
   viaja sobre esta imagem com a voz-off).
 
 ## Help
-Se o usuario digitar `/inemaref-quadrinho help`, responda com este resumo:
+Se o usuario digitar `/ARCKHÉref-quadrinho help`, responda com este resumo:
 - **O que faz:** monta uma pagina de quadrinho/manga a partir de uma historia — 6 quadros textless (p&b) + narracao/baloes/SFX como camada, renderizado pra pagina.png.
 - **Entrada:** uma historia (texto, obrigatorio); opcionais a `referencia.json` de um personagem do folder, modelo de pagina (grade-uniforme|manga-dinamico) e arte (default manga).
 - **Uso:** monte um `roteiro.json` (6 paineis) e rode `build_pagina(rot, template_dir=..., arte="manga")` em `skill/quadrinho/scripts`.
-- **Depende de:** inemaref-folder, inemaref-referencias.
-- **Pre-requisitos:** servidor `inemaimg` em `http://localhost:8000`.
+- **Depende de:** ARCKHÉref-folder, ARCKHÉref-referencias.
+- **Pre-requisitos:** servidor `ARCKHÉimg` em `http://localhost:8000`.

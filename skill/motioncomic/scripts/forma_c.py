@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 from build_motion import _title_clip, FPS, W, H   # noqa: E402  (card de abertura)
-from build_travel import _cta_clip                # noqa: E402  (CTA inema.club)
+from build_travel import _cta_clip                # noqa: E402  (CTA ARCKHÉ AI)
 import _deps  # noqa: E402
 sys.path.insert(0, _deps.scripts("serie"))
 from naming import ep_base   # noqa: E402  (mesmo gerador de nome das Formas A/B)
@@ -118,7 +118,7 @@ def coletar_forma_c(roteiro, assets_dir, stage_dir, energia=None):
 def wrap_forma_c(miolo_mp4, out_mp4, *, abertura, titulo, subtitulo="MOTION COMIC",
                  voice="bella"):
     """Envolve o filme dirigido (miolo) com o card de abertura narrando o gancho
-    (t=0) e o CTA inema.club — mesma identidade das Formas A/B. Concatena via
+    (t=0) e o CTA ARCKHÉ AI — mesma identidade das Formas A/B. Concatena via
     filtro `concat` (re-encoda), tolerante a diferenca de encode entre o pixflow
     e os cards. Retorna out_mp4."""
     import html as _h

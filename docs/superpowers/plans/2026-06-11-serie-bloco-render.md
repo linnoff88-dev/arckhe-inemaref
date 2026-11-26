@@ -6,7 +6,7 @@
 
 **Architecture:** Mudanças concentradas em 3 skills já existentes — `quadrinho` (CSS dos 2 templates + `fill_pagina`/`build_pagina`), `motioncomic` (`build_travel` usa textless + `build_motion._title_clip` ganha áudio), `serie` (`config` + `build_serie` repassam destino/moldura/kicker/accent). Reusa o motor textless+camada e o padrêo de teste com Chromium real já presente em `quadrinho/tests`.
 
-**Tech Stack:** Python 3 (stdlib), CSS, headless Chromium (screenshot), ffmpeg, inemavox TTS. Testes: scripts `test_*.py` rodáveis com `python3` (alguns renderizam com Chromium real, como os existentes).
+**Tech Stack:** Python 3 (stdlib), CSS, headless Chromium (screenshot), ffmpeg, ARCKHÉvox TTS. Testes: scripts `test_*.py` rodáveis com `python3` (alguns renderizam com Chromium real, como os existentes).
 
 ---
 
@@ -823,6 +823,6 @@ git commit -m "feat(serie): repassa moldura/kicker/accent + docs A/B=formato/car
 
 ## Pré-requisitos de execuçêo
 
-- `inemaimg` em `localhost:8000` (Tasks 2-4 renderizam páginas com Chromium; a geraçêo real de imagem usa o daemon, mas os testes injetam `fake_generate`/usam Chromium local — nêo precisam do flux).
+- `ARCKHÉimg` em `localhost:8000` (Tasks 2-4 renderizam páginas com Chromium; a geraçêo real de imagem usa o daemon, mas os testes injetam `fake_generate`/usam Chromium local — nêo precisam do flux).
 - `ffmpeg` no PATH (Tasks 5-6 montam clipes; os testes dessas tasks sêo de assinatura/caminho, nêo rodam ffmpeg).
 - Chromium (ms-playwright) para os testes de render do `quadrinho`.

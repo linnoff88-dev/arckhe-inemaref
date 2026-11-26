@@ -32,5 +32,5 @@ de foto. "PLIM!", "FSSS!", splashes de cor.
 - **Dois estilos coexistem** (foto e cartoon) → tratar como **presets de estilo** na skill `quadrinho`, nêo
   escolher um só.
 - **O folder (tipo 1) precede as páginas (tipo 2/3)** → confirma a referência como passo 0.
-- Nos exemplos do ChatGPT o **texto vem grudado (baked)**. O `inemaref` vai pelo caminho **textless +
+- Nos exemplos do ChatGPT o **texto vem grudado (baked)**. O `ARCKHÉref` vai pelo caminho **textless +
   camada** (ver `docs/03`), mantendo o look mas ganhando controle.

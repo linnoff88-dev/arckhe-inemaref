@@ -1,10 +1,10 @@
 ---
-name: inemaref-motioncomic
-requires: [inemaref-folder, inemaref-quadrinho, inemaref-referencias]
-description: Transforma uma HISTORIA em quadros num VIDEO de motion comic (16:9) — a camera da ZOOM em cada quadro durante a sua narracao (push-in), com voz (TTS inemavox) e balao/SFX como camada. Use quando o usuario quiser "video de quadrinhos", "motion comic", "quadrinho narrado em video", "dar zoom no quadro quando narra", "transformar a HQ em video", "camera viajando sobre a pagina". Arte cartoon/manga, narracao voz-off, balao so com fala/expressao.
+name: ARCKHÉref-motioncomic
+requires: [ARCKHÉref-folder, ARCKHÉref-quadrinho, ARCKHÉref-referencias]
+description: Transforma uma HISTORIA em quadros num VIDEO de motion comic (16:9) — a camera da ZOOM em cada quadro durante a sua narracao (push-in), com voz (TTS ARCKHÉvox) e balao/SFX como camada. Use quando o usuario quiser "video de quadrinhos", "motion comic", "quadrinho narrado em video", "dar zoom no quadro quando narra", "transformar a HQ em video", "camera viajando sobre a pagina". Arte cartoon/manga, narracao voz-off, balao so com fala/expressao.
 ---
 
-# Skill: motioncomic — quadrinho em video com zoom (passo 3 do inemaref)
+# Skill: motioncomic — quadrinho em video com zoom (passo 3 do ARCKHÉref)
 
 Implementa o `docs/02`: a camera **abre na prancha e viaja/zooma pelos quadros**, em sincronia com a
 narracao. Mesma base **textless + camada**: a arte e gerada sem texto; **narracao** e voz e o **zoom**
@@ -37,7 +37,7 @@ acontece durante a fala.
 **Forma B (padrao):** para cada pagina, gera os 6 quadros textless (flux2-klein) e monta a prancha com
 a skill `quadrinho` (narracao/balao/SFX ja impressos). Re-renderiza a mesma pagina pintando cada
 quadro de uma cor solida (mascara) para **medir os retangulos** dos quadros com precisao (vale pra
-qualquer template). Narra cada quadro com `inemavox` -> mede a duracao -> a camera (crop animado do
+qualquer template). Narra cada quadro com `ARCKHÉvox` -> mede a duracao -> a camera (crop animado do
 ffmpeg) **viaja sobre a `pagina.png`**: abre na pagina inteira, mergulha no quadro pela duracao do
 audio, afasta/encaixa no proximo, fecha na troca de pagina. Junta tudo num MP4 16:9.
 
@@ -47,7 +47,7 @@ zoompan** faz o push-in pela duracao do audio -> junta (intro + titulo por pagin
 Ambas reusam `imgclient`/`render`/`artes` do `folder`; a Forma B reusa tambem `build_pagina`/
 `fill_pagina` do `quadrinho`. Cada pagina precisa de **exatamente 6 paineis** (grade 2x3).
 
-Pre-requisitos: `inemaimg` em `http://localhost:8000` e o daemon `inemavox` em `http://127.0.0.1:7860`.
+Pre-requisitos: `ARCKHÉimg` em `http://localhost:8000` e o daemon `ARCKHÉvox` em `http://127.0.0.1:7860`.
 
 ## Entrada — o roteiro
 Um dict (ver `tests/fixtures/roteiro-exemplo.json`):
@@ -106,14 +106,14 @@ Saida: `<id>.mp4`, `assets/`, `clips/`, `concat.txt`.
 
 ## Narracao — revisao de escrita + pronuncia (antes do TTS)
 Vale para A, B e C (todas narram pelo `tts.say`). Antes de gerar a voz:
-- **Revise o roteiro ACENTUADO e PONTUADO.** Texto sem acento faz o `inemavox` pronunciar errado; a
+- **Revise o roteiro ACENTUADO e PONTUADO.** Texto sem acento faz o `ARCKHÉvox` pronunciar errado; a
   raiz e o roteiro estar correto. Lint opcional `tts.revisar_ortografia(texto)` lista pontuacao
   final ausente, espacos duplos e (se `pyspellchecker` pt instalado) palavras suspeitas de estar sem
   acento — **nao corrige**, so sinaliza; rode antes de narrar.
 - **Termos em ingles/outra lingua:** `tts.say()` aplica automaticamente o lexico de pronuncia
   `scripts/pronuncias.json` (`{termo: regravacao_fonetica_pt}`, ex.: `Maslow→Maslou`,
   `design→dizain`) — palavra inteira, ignora caixa. **Edite o JSON** acrescentando os nomes proprios
-  e jargoes da sua serie. Override do caminho via `INEMAVOX_LEXICO`.
+  e jargoes da sua serie. Override do caminho via `ARCKHÉVOX_LEXICO`.
 - `tts.revisar_narracao` (chamada dentro do `say`) ainda colapsa espacos e garante pontuacao final
   (entonacao). Funcoes puras testadas em `tests/test_tts_revisao.py`.
 
@@ -134,9 +134,9 @@ instrui o diretor. Em energia **alta**, dirija com:
 - desenho → `parallax 0` (a vida vem de camera/corte, nao do 2.5D).
 
 ## Help
-Se o usuario digitar `/inemaref-motioncomic help`, responda com este resumo:
+Se o usuario digitar `/ARCKHÉref-motioncomic help`, responda com este resumo:
 - **O que faz:** transforma uma historia em quadros num video motion comic (16:9) — a camera zooma/viaja por cada quadro durante sua narracao (voz TTS), com balao/SFX como camada.
 - **Entrada:** um roteiro (dict com `id`, `titulo`, `personagem`, `paginas[]` de 6 paineis cada; ver `tests/fixtures/roteiro-exemplo.json`).
 - **Uso:** Forma B (padrao) `build_video_travel(rot, out_dir=..., voice="bella", arte="manga")`; Forma A `build_video(rot, ...)` — em `skill/motioncomic/scripts`.
-- **Depende de:** inemaref-folder, inemaref-quadrinho, inemaref-referencias.
-- **Pre-requisitos:** `inemaimg` em `http://localhost:8000`, daemon `inemavox` em `http://127.0.0.1:7860` e ffmpeg.
+- **Depende de:** ARCKHÉref-folder, ARCKHÉref-quadrinho, ARCKHÉref-referencias.
+- **Pre-requisitos:** `ARCKHÉimg` em `http://localhost:8000`, daemon `ARCKHÉvox` em `http://127.0.0.1:7860` e ffmpeg.

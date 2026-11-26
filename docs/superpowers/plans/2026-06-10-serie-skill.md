@@ -1,4 +1,4 @@
-# Skill `serie` (V2 inemaref) — Implementation Plan
+# Skill `serie` (V2 ARCKHÉref) — Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -868,10 +868,10 @@ No automated test (it is LLM-facing prose). Verification is the manual walkthrou
 ````markdown
 ---
 name: serie
-description: Cria uma SERIE completa a partir de um ASSUNTO — escreve a BIBLIA (premissa, protagonista com folder, elenco, estilo, outline de episodios), e apos aprovacao gera todos os EPISODIOS e suas paginas em texto / HQ / video, reusando folder, quadrinho e motioncomic, largando os arquivos nomeados + manifesto.json numa pasta de destino. Use quando o usuario quiser "criar uma serie", "transformar um assunto numa serie", "episodios de um canal", "biblia da serie", "serie de quadrinhos/HQ/video sobre X". Portao de aprovacao na biblia (flag auto pula). V2 do inemaref.
+description: Cria uma SERIE completa a partir de um ASSUNTO — escreve a BIBLIA (premissa, protagonista com folder, elenco, estilo, outline de episodios), e apos aprovacao gera todos os EPISODIOS e suas paginas em texto / HQ / video, reusando folder, quadrinho e motioncomic, largando os arquivos nomeados + manifesto.json numa pasta de destino. Use quando o usuario quiser "criar uma serie", "transformar um assunto numa serie", "episodios de um canal", "biblia da serie", "serie de quadrinhos/HQ/video sobre X". Portao de aprovacao na biblia (flag auto pula). V2 do ARCKHÉref.
 ---
 
-# Skill: serie — criador de serie ponta a ponta (passo 4 do inemaref)
+# Skill: serie — criador de serie ponta a ponta (passo 4 do ARCKHÉref)
 
 O Claude e o CEREBRO (escreve a biblia e os roteiros); o Python (`scripts/build_serie.py`) e o
 ORQUESTRADOR determinista que renderiza reusando `folder`/`quadrinho`/`motioncomic`. Defaults em
@@ -921,7 +921,7 @@ Saida em `<destino>/<id>/`: arquivos nomeados (`<assunto>-epNN-<titulo>.*`) + `m
 Idempotente (re-rodar continua de onde parou). Progresso no openpcbot quando `notificar: true`.
 
 ## Pre-requisitos
-`inemaimg` em `localhost:8000` (imagem). Para `video-*`: `inemavox` em `127.0.0.1:7860` (TTS) + ffmpeg.
+`ARCKHÉimg` em `localhost:8000` (imagem). Para `video-*`: `ARCKHÉvox` em `127.0.0.1:7860` (TTS) + ffmpeg.
 `config.yaml` traz os defaults; edite-o p/ mudar arte/tipo/numeros/destino globais.
 
 ## Tipos -> entrega
@@ -987,5 +987,5 @@ git commit -m "docs: README lista a skill serie (V2) como construida"
 ## Open notes for the implementer
 
 - The repo's tests are plain scripts (not pytest); run any single test with `python3 skill/serie/tests/test_X.py` (prints `OK`).
-- `_render_hq`/`_render_video` need the `inemaimg`/`inemavox` daemons and are exercised only via real runs (the unit tests inject fakes). After Task 6, optionally smoke-test one real `texto` série end-to-end (no daemons needed) to confirm the destination/manifesto layout.
+- `_render_hq`/`_render_video` need the `ARCKHÉimg`/`ARCKHÉvox` daemons and are exercised only via real runs (the unit tests inject fakes). After Task 6, optionally smoke-test one real `texto` série end-to-end (no daemons needed) to confirm the destination/manifesto layout.
 - mkivideos submission is selected by `runner.escolher` but the default `_render_video` still renders inline; wiring an actual queue submit is a small follow-up (V2.1) — keep the `escolher` seam.

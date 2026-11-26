@@ -9,14 +9,14 @@ uma pagina de papel:
     encaixando no proximo quadro;
   - na troca de PAGINA, da zoom-out total ate a pagina inteira e ABRE a proxima.
 
-A narracao e so voz (TTS inemavox). Balao / SFX / legenda ja estao IMPRESSOS na
+A narracao e so voz (TTS ARCKHÉvox). Balao / SFX / legenda ja estao IMPRESSOS na
 pagina (e a "pagina de papel"), entao sao reaproveitados do `pagina.png`.
 
 Diferente do `build_motion` (Forma A — slideshow: uma imagem por vez, com corte),
 aqui a camera nunca sai da pagina: ela viaja sobre uma unica prancha por pagina.
 
 Funcoes puras (detect_rects / frame_window / window_at / _filter) sao testaveis
-sem daemon; build_video_travel precisa de imgclient + inemavox.
+sem daemon; build_video_travel precisa de imgclient + ARCKHÉvox.
 """
 import math
 import os
@@ -54,7 +54,7 @@ HOLD_FILL = 0.82   # MERGULHO MINIMO: todo hold ocupa no maximo 82% da pagina.
 T_FULL = 1.7       # duracao do plano da PRANCHA INTEIRA (abre/fecha a pagina)
 FULLPAGE_FILL = 0.88  # a prancha inteira ocupa 88% do quadro -> margem ao redor
                       # (sem a margem, a borda #111 da pagina some na tarja preta)
-CTA_NARR = "Aprenda mais em inema ponto clube."  # CTA padrao inema.club
+CTA_NARR = "Aprenda mais em ARCKHÉ ponto clube."  # CTA padrao ARCKHÉ AI
 
 
 # ---------------------------------------------------------------------------
@@ -225,7 +225,7 @@ def _fullpage_clip(page_png, dur, out_mp4, audio=None):
 
 
 def _cta_clip(out_mp4, voice="bella", narr=CTA_NARR):
-    """Cartao final padrao INEMA.CLUB (dark premium ambar) + locucao."""
+    """Cartao final padrao ARCKHÉ AI (dark premium ambar) + locucao."""
     png = out_mp4 + ".png"
     html = ('<!DOCTYPE html><html><head><meta charset="utf-8"><style>'
             '*{margin:0;padding:0}body{width:1280px;height:720px;background:#0c0c10;'
@@ -235,7 +235,7 @@ def _cta_clip(out_mp4, voice="bella", narr=CTA_NARR):
             '.b{color:#E2A23B;font-size:96px;font-weight:900;letter-spacing:.01em}'
             '.t{color:#e9e9ee;font-size:28px;margin-top:22px;letter-spacing:.04em}'
             '</style></head><body>'
-            '<div class="k">INEMA</div><div class="b">inema.club</div>'
+            '<div class="k">ARCKHÉ</div><div class="b">ARCKHÉ AI</div>'
             '<div class="t">aprenda &middot; crie &middot; compartilhe</div></body></html>')
     hp = out_mp4 + ".html"
     with open(hp, "w") as f:
@@ -352,7 +352,7 @@ def build_video_travel(roteiro, out_dir="output", voice="bella", model="flux2-kl
     A camera LE o layout real (mascara) e se posiciona por quadro, entao qualquer
     grade de 6 funciona. Cada pagina ABRE mostrando a prancha inteira; na 1a, a
     narracao comeca dizendo o assunto (`roteiro['abertura']`); o video FECHA na
-    prancha inteira e num CTA inema.club. Saida em <out_dir>/<id>/<id>-travel.mp4."""
+    prancha inteira e num CTA ARCKHÉ AI. Saida em <out_dir>/<id>/<id>-travel.mp4."""
     import html as _h
     import json
     from build_pagina import build_pagina
@@ -462,7 +462,7 @@ def build_video_travel(roteiro, out_dir="output", voice="bella", model="flux2-kl
         fim = os.path.join(clips_dir, "zz8-prancha-fim.mp4")
         _fullpage_clip(last_page_png, T_FULL, fim)
         clips.append(fim)
-    # 6) CTA padrao inema.club (todos os nossos videos)
+    # 6) CTA padrao ARCKHÉ AI (todos os nossos videos)
     cta = os.path.join(clips_dir, "zz9-cta.mp4")
     _cta_clip(cta, voice=voice)
     clips.append(cta)

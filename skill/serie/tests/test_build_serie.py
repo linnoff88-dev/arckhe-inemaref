@@ -119,16 +119,16 @@ def test_video_format_letter(tmp="/tmp/_serie_forma"):
 
 def test_qc_generate_fn_gating():
     """QC e opt-in: _qc_generate_fn devolve None por padrao (comportamento
-    inalterado) e um callable quando ligado (env INEMAREF_QC ou settings.qc_imagem)."""
-    os.environ.pop("INEMAREF_QC", None)
+    inalterado) e um callable quando ligado (env ARCKHÉREF_QC ou settings.qc_imagem)."""
+    os.environ.pop("ARCKHÉREF_QC", None)
     ep = {"referencias_efetivas": {"protagonista": "Lia efetiva"}}
     assert BS._qc_generate_fn(ep, {}) is None
     assert callable(BS._qc_generate_fn(ep, {"qc_imagem": True}))
-    os.environ["INEMAREF_QC"] = "1"
+    os.environ["ARCKHÉREF_QC"] = "1"
     try:
         assert callable(BS._qc_generate_fn(ep, {}))
     finally:
-        os.environ.pop("INEMAREF_QC", None)
+        os.environ.pop("ARCKHÉREF_QC", None)
 
 
 if __name__ == "__main__":

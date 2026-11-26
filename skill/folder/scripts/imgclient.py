@@ -3,7 +3,7 @@ import base64, json, time, urllib.error, urllib.request
 
 BASE_URL = "http://localhost:8000"
 _urlopen = urllib.request.urlopen  # seam for tests
-_RETRIES = 3  # the inemaimg server throws transient 5xx during model hot-swaps
+_RETRIES = 3  # the ARCKHÉimg server throws transient 5xx during model hot-swaps
 
 def _b64_file(path):
     with open(path, "rb") as f:
@@ -11,7 +11,7 @@ def _b64_file(path):
 
 def generate(prompt, out_path, model="flux2-klein", width=None, height=None,
              images=None, negative_prompt=None, seed=None, base_url=BASE_URL):
-    """POST inemaimg /generate and save the returned PNG to out_path.
+    """POST ARCKHÉimg /generate and save the returned PNG to out_path.
 
     images: optional list of reference image file paths. flux2-klein DOES use
     them (confirmed 2026-06-14 no loader): 1-4 imagens ancoram identidade E
