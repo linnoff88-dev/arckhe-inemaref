@@ -228,12 +228,12 @@ def _cta_clip(out_mp4, voice="bella", narr=CTA_NARR):
     """Cartao final padrao ARCKHÉ AI (dark premium ambar) + locucao."""
     png = out_mp4 + ".png"
     html = ('<!DOCTYPE html><html><head><meta charset="utf-8"><style>'
-            '*{margin:0;padding:0}body{width:1280px;height:720px;background:#0c0c10;'
+            '*{margin:0;padding:0}body{width:1280px;height:720px;background:#0a0a14;'
             'display:flex;flex-direction:column;align-items:center;justify-content:center;'
             'font-family:"Arial Black",Arial,sans-serif}'
-            '.k{color:#9a9aa6;font-size:24px;letter-spacing:.32em;margin-bottom:16px}'
-            '.b{color:#E2A23B;font-size:96px;font-weight:900;letter-spacing:.01em}'
-            '.t{color:#e9e9ee;font-size:28px;margin-top:22px;letter-spacing:.04em}'
+            '.k{color:#9a97a8;font-size:24px;letter-spacing:.32em;margin-bottom:16px}'
+            '.b{color:#6C67BD;font-size:96px;font-weight:900;letter-spacing:.01em}'
+            '.t{color:#e8e6e0;font-size:28px;margin-top:22px;letter-spacing:.04em}'
             '</style></head><body>'
             '<div class="k">ARCKHÉ</div><div class="b">ARCKHÉ AI</div>'
             '<div class="t">aprenda &middot; crie &middot; compartilhe</div></body></html>')
