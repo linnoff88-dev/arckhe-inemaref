@@ -1,37 +1,37 @@
 # Spec — skill `serie` (V2 do ARCKHÉref): criador de série ponta a ponta
 
 **Data:** 2026-06-10
-**Estado:** aprovado (brainstorming) — pronto para o plano de implementaçêo.
+**Estado:** aprovado (brainstorming) — pronto para o plano de implementação.
 
 ## 1. Objetivo
 
 Uma skill **`serie`** que, a partir de um **assunto**, cria a **bíblia da série** (contexto +
-referência/folder do protagonista + elenco + estilo + outline de episódios), e — após aprovaçêo —
+referência/folder do protagonista + elenco + estilo + outline de episódios), e — após aprovação —
 **corre por conta** gerando todos os **episódios** e suas **páginas**, em **texto / HQ / vídeo**,
 reusando as skills que já existem (`folder`, `quadrinho`, `motioncomic`). É o **orquestrador-criador**
 (V2): o Claude é o cérebro criativo; o Python é o motor determinístico que encadeia os fluxos.
 
 A saída final é **largada numa pasta de destino** (ex.: `~/projetos/yt-pub-lives2/import/<serie>/`),
 com **nomes descritivos** (título do assunto) e um **`manifesto.json`** sempre junto, para um
-uploader/canal externo consumir. **Publicar/subir no canal está fora do escopo** desta versêo
+uploader/canal externo consumir. **Publicar/subir no canal está fora do escopo** desta versão
 (handoff por pasta).
 
 ## 2. Decisões (do brainstorming)
 
-1. **Escopo:** produzir artefatos numa **pasta de destino** + manifesto; upload/publicaçêo fora.
+1. **Escopo:** produzir artefatos numa **pasta de destino** + manifesto; upload/publicação fora.
 2. **Unidade de entrega (depende do tipo):** vídeo junta as páginas em **1 MP4 por episódio**;
    `hq`/`texto` ficam em **páginas/arquivos separados** por episódio. Nomes **descritivos**.
    **Manifesto sempre junto.**
-3. **Tipos suportados nesta versêo:** `texto`, `hq`, `video-slideshow` (Forma A),
+3. **Tipos suportados nesta versão:** `texto`, `hq`, `video-slideshow` (Forma A),
    `video-pagina` (Forma B). **Adiados:** pixflow/fontefilm (cARCKHÉtográfico) e animabook (HQ animada).
-4. **Portêo de aprovaçêo:** bíblia (`biblia.md`) + **folder do protagonista** + **1 página-piloto**
-   (ep1/pág1) antes do lote. Flag **`auto`** pula o portêo e roda sozinho.
+4. **Portão de aprovação:** bíblia (`biblia.md`) + **folder do protagonista** + **1 página-piloto**
+   (ep1/pág1) antes do lote. Flag **`auto`** pula o portão e roda sozinho.
 5. **Runner:** **híbrido plugável** — default **inline** (idempotente, progresso no openpcbot); se o
    serviço **mkivideos** estiver de pé **e** o tipo for vídeo, **despacha os renders pra fila**.
 
 ## 3. Arquitetura / componentes
 
-Mesmo padrêo das skills atuais: **`SKILL.md` (cérebro/LLM)** + **`scripts/` (orquestrador
+Mesmo padrão das skills atuais: **`SKILL.md` (cérebro/LLM)** + **`scripts/` (orquestrador
 determinístico, testável sem daemon)**.
 
 ```
@@ -50,10 +50,10 @@ skill/serie/
   templates/ (se preciso)  # cabecalho da biblia.md, etc.
 ```
 
-- **`build_biblia(biblia, out_dir)`** → monta o **pacote de aprovaçêo**: folder do protagonista
+- **`build_biblia(biblia, out_dir)`** → monta o **pacote de aprovação**: folder do protagonista
   (reusa `folder.build_folder`), `biblia.md` legível, e **1 página-piloto** (reusa
-  `quadrinho.build_pagina` no ep1/pág1). Retorna os caminhos. Nêo inicia o lote.
-- **`build_serie(biblia, episodios, out_dir=None, auto=False, runner="auto")`** → após aprovaçêo,
+  `quadrinho.build_pagina` no ep1/pág1). Retorna os caminhos. Não inicia o lote.
+- **`build_serie(biblia, episodios, out_dir=None, auto=False, runner="auto")`** → após aprovação,
   para cada episódio renderiza por tipo, nomeia descritivo, escreve `manifesto.json`, e **larga no
   destino**. **Idempotente** (pula o que já existe, por arquivo). Avisa progresso no openpcbot.
 
@@ -70,19 +70,19 @@ estilo:
   arte: manga                   # manga | cartoon | foto
   modelo_pagina: grade-uniforme # grade-uniforme (2x3) | manga-dinamico (assimétrico)
   voz: bella                    # bella | rachel  (só tipos de vídeo)
-  intro: true                   # cartêo de abertura no vídeo: true | false
+  intro: true                   # cartão de abertura no vídeo: true | false
 formato:
   tipo: video-pagina            # texto | hq | video-slideshow | video-pagina
   n_episodios: 3                # quantos episódios
   n_paginas: 3                  # páginas por episódio (cada página = 6 quadros)
   destino: output               # pasta de saída -> <destino>/<serie-id>/ (+ manifesto.json)
 runtime:
-  auto: false                   # true = pula o portêo de aprovaçêo
+  auto: false                   # true = pula o portão de aprovação
   runner: auto                  # auto (inline; mkivideos se de pé e tipo=vídeo) | inline | mkivideos
   notificar: true               # progresso no openpcbot: true | false
 ```
 
-**Ordem de resoluçêo de cada campo:** `biblia.json` (por série) **>** `config.yaml` (default global)
+**Ordem de resolução de cada campo:** `biblia.json` (por série) **>** `config.yaml` (default global)
 **>** fallback embutido em `config.py` (a skill nunca crasha se o arquivo sumir/quebrar).
 
 ### 4.2 `biblia.json`
@@ -94,7 +94,7 @@ runtime:
   "premissa": { "logline": "...", "sinopse": "..." },
   "estilo":  { "arte": "manga", "modelo_pagina": "grade-uniforme", "voz": "bella", "intro": true },
   "formato": { "tipo": "video-pagina", "n_episodios": 3, "n_paginas": 3, "destino": "output" },
-  "protagonista": { "nome": "...", "aparencia": "descriçêo reutilizável travada", "...": "campos do folder" },
+  "protagonista": { "nome": "...", "aparencia": "descrição reutilizável travada", "...": "campos do folder" },
   "elenco": [ { "nome": "...", "aparencia": "..." } ],
   "episodios": [ { "n": 1, "titulo": "...", "sinopse": "..." } ]
 }
@@ -146,8 +146,8 @@ Nome descritivo via `naming.py`: `slug(assunto)` + `epNN` + `slug(titulo do epis
 
 1. **Entrada:** assunto + config (qualquer subset; o resto cai no `config.yaml`).
 2. **Bíblia:** Claude (guiado pela `SKILL.md`) escreve `biblia.json` + outline de episódios.
-3. **Pacote de aprovaçêo:** `build_biblia` → folder do protagonista + `biblia.md` + página-piloto.
-4. **Portêo:** apresenta ao usuário; "aprovado" (ou `auto=true`) libera. Usuário pode editar a
+3. **Pacote de aprovação:** `build_biblia` → folder do protagonista + `biblia.md` + página-piloto.
+4. **Portão:** apresenta ao usuário; "aprovado" (ou `auto=true`) libera. Usuário pode editar a
    `biblia.json` e re-rodar `build_biblia`.
 5. **Roteiros:** Claude gera os roteiros de **todos os episódios** (guiado pela bíblia).
 6. **Lote:** `build_serie` renderiza por tipo via runner (inline ou mkivideos p/ vídeo), nomeia,
@@ -159,31 +159,31 @@ Nome descritivo via `naming.py`: `slug(assunto)` + `epNN` + `slug(titulo do epis
 - `runner="mkivideos"` — para tipos de **vídeo**, **submete um job por episódio** à fila do
   `mkivideos` (worker em background vigia até terminar); a skill segue/coleta os resultados.
 - `runner="auto"` (default) — usa `mkivideos` se o serviço estiver disponível **e** o tipo for vídeo;
-  senêo, inline. `runner.py` encapsula a detecçêo e a submissêo; o resto do orquestrador nêo muda.
+  senão, inline. `runner.py` encapsula a detecção e a submissão; o resto do orquestrador não muda.
 
 ## 8. Erros, idempotência, observabilidade
 
 - **Idempotente:** cada arquivo de saída é pulado se já existe; re-rodar continua de onde parou.
 - **Degrada com clareza:** se `ARCKHÉimg`/`ARCKHÉvox` estiver fora, falha com mensagem acionável; a
-  **página-piloto** no portêo pega erro de estilo **antes** do lote pesado.
+  **página-piloto** no portão pega erro de estilo **antes** do lote pesado.
 - **Progresso:** `notificar: true` envia marcos ao openpcbot (`tools/notify.py`): bíblia pronta,
   cada episódio concluído, lote finalizado.
 
 ## 9. Testes (sem daemon)
 
 Funções puras + render injetável (como nas skills atuais: `generate_fn`/`render_fn`):
-- `test_config` — carrega `config.yaml`, aplica fallback, e a ordem de resoluçêo `biblia > config > fallback`.
-- `test_biblia` — validaçêo de schema (campos obrigatórios, `episodios` coerente com `n_episodios`) e geraçêo do `biblia.md`.
-- `test_naming` — slug + nome descritivo determinístico e seguro (sem acento/colisêo).
+- `test_config` — carrega `config.yaml`, aplica fallback, e a ordem de resolução `biblia > config > fallback`.
+- `test_biblia` — validação de schema (campos obrigatórios, `episodios` coerente com `n_episodios`) e geração do `biblia.md`.
+- `test_naming` — slug + nome descritivo determinístico e seguro (sem acento/colisão).
 - `test_manifesto` — builder produz o manifesto certo a partir de bíblia + lista de arquivos.
-- `test_runner` — seleçêo `auto` (mock de mkivideos de pé/fora) e mapeamento tipo→entrega.
+- `test_runner` — seleção `auto` (mock de mkivideos de pé/fora) e mapeamento tipo→entrega.
 
 ## 10. Fora do escopo / adiado
 
-- **Upload/publicaçêo** real no canal (handoff por pasta de destino).
+- **Upload/publicação** real no canal (handoff por pasta de destino).
 - **pixflow/fontefilm** (cARCKHÉtográfico parallax) e **animabook** (HQ animada com social).
 - **Modo foto fiel** (rosto real travado) — herda o estado atual do `folder`/`quadrinho`.
-- **nº de quadros por página ≠ 6** — herda a limitaçêo atual do `quadrinho`/`fill_pagina`.
+- **nº de quadros por página ≠ 6** — herda a limitação atual do `quadrinho`/`fill_pagina`.
 
 ## 11. Reuso (inventário)
 

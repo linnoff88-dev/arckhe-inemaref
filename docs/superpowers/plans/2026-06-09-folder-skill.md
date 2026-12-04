@@ -429,7 +429,7 @@ Expected: `OK`
 Fragmentos de prompt em `artes.json` (fonte de verdade do código). Dois estilos:
 
 - **foto** — foto-realista, fotografia editorial de revista. Para fichas de pessoas reais.
-- **cartoon** — ilustraçêo aquarela/gouache, lineart, cores vivas. Para personagens ilustrados.
+- **cartoon** — ilustração aquarela/gouache, lineart, cores vivas. Para personagens ilustrados.
 
 Cada estilo tem `positivo` (injetado no prompt) e `negativo` (negative prompt — sempre proíbe
 texto/letras, porque a arquitetura é *textless*: o texto é a camada HTML).
@@ -1238,7 +1238,7 @@ Update the placeholder READMEs so the repo reflects the built skill.
 - Modify: `skill/folder/README.md`
 - Modify: `README.md` (root — "Estado" / "Skills" sections)
 
-- [ ] **Step 1: Update `skill/folder/README.md`** — replace "Ainda nêo construída" with a one-paragraph pointer to `SKILL.md` and the spec/plan.
+- [ ] **Step 1: Update `skill/folder/README.md`** — replace "Ainda não construída" with a one-paragraph pointer to `SKILL.md` and the spec/plan.
 
 - [ ] **Step 2: Update root `README.md`** — in "Estado", note the `folder` skill is built (V1 começou); in "Skills (futuras)", drop `folder` from "futuras".
 

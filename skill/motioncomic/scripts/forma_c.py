@@ -20,7 +20,7 @@ from naming import ep_base   # noqa: E402  (mesmo gerador de nome das Formas A/B
 # genero do episodio -> energia de direcao sugerida ao diretor-animacao.
 # Generos de ACAO pedem amplitude/cortes; contemplativos pedem respiro.
 GENERO_ENERGIA = {
-    "aventura": "alta", "acao": "alta", "açêo": "alta", "terror": "alta",
+    "aventura": "alta", "acao": "alta", "ação": "alta", "terror": "alta",
     "suspense": "alta", "thriller": "alta", "comedia": "media", "comédia": "media",
     "drama": "media", "educativo": "media", "infantil": "media",
     "contemplativo": "baixa", "poetico": "baixa", "poético": "baixa",

@@ -11,12 +11,12 @@ referência (folder) como passo 0.
 ### Nano Banana / Gemini (`~/projetos/NanoBanana`)
 - Forte em **prender rosto a partir de 1 foto** e em **texto/layout**.
 - Foi (provavelmente) o tipo de modelo por trás dos exemplos do ChatGPT.
-- ❌ nêo é local; depende de API.
+- ❌ não é local; depende de API.
 
 ### flux2-klein local (`~/projetos/ARCKHÉimg`)
-- **Padrêo do usuário**, local, sem chave de API.
+- **Padrão do usuário**, local, sem chave de API.
 - Consistência via **referência de rosto** (IP-adapter / face ref / LoRA da pessoa).
-- ❌ fraco em texto longo legível e em montar grid de prancha num shot — mas isso **nêo importa**, porque
+- ❌ fraco em texto longo legível e em montar grid de prancha num shot — mas isso **não importa**, porque
   o caminho B gera **quadro textless** (ver `docs/03`), que é o forte do flux.
 
 ## O experimento que destrava o projeto
@@ -28,12 +28,12 @@ referência (folder) como passo 0.
 3. Gerar **3–4 quadros textless** da mesma pessoa em poses/cenas diferentes, **nos dois estilos** (foto e cartoon).
 4. Comparar **Nano Banana × flux2-klein** lado a lado: qual mantém o rosto/identidade melhor, em cada estilo.
 
-**Saída do experimento:** decidir o motor de imagem padrêo (provável: híbrido — flux local quando dá conta,
+**Saída do experimento:** decidir o motor de imagem padrão (provável: híbrido — flux local quando dá conta,
 Nano Banana quando precisa de fidelidade de rosto difícil), e o método de referência (face ref / LoRA).
 
 ## Em aberto (decidir após o teste)
 
-- Modelo padrêo por estilo (foto vs cartoon podem querer modelos diferentes).
+- Modelo padrão por estilo (foto vs cartoon podem querer modelos diferentes).
 - Método de travamento do rosto (IP-adapter vs LoRA por pessoa vs referência simples).
 - Quanto do folder vira "prompt de identidade" reutilizável nos quadros.
 
@@ -46,18 +46,18 @@ em ~28s):
   cartoon): ✅ todos rodam e o personagem sai **consistente nos 6 shots** (retrato + 5 "detalhes em
   foco"). A consistência vem do campo `aparencia` (prompt de identidade compartilhado) injetado em
   todos os prompts — flux2-klein puro (T2I) já segura bem nesse modo.
-- **Modo foto** (pessoa real travada): **testado, e o achado é claro** — o flux2-klein **nêo aceita
+- **Modo foto** (pessoa real travada): **testado, e o achado é claro** — o flux2-klein **não aceita
   imagem**: chamar `/generate` com `images=[...]` no flux retorna **HTTP 500** (ele é T2I puro,
   confirmado: sem imagem roda em ~4s, com imagem quebra). Por isso o `build_folder` agora **nunca
   manda a foto pro flux** (guard por `model`); modo foto no flux cai pra identidade-via-`aparencia`.
-  Para travar o rosto de verdade é preciso um **modelo de ediçêo** (`qwen-edit-2511`, tarefas
+  Para travar o rosto de verdade é preciso um **modelo de edição** (`qwen-edit-2511`, tarefas
   face-swap/multiple-angles, que de fato usam `images`).
-- **Estado do `qwen-edit-2511`**: numa primeira geraçêo ele **travou o rosto muito bem** (resultado
-  bateu com a foto), mas em chamadas seguintes o servidor `ARCKHÉimg` retornou **HTTP 500 nêo-tratado**
-  (provável OOM/instabilidade na troca de modelo). → **pendência no lado do `ARCKHÉimg`** (nêo da
-  skill): estabilizar a ediçêo com `images` antes do modo foto ser confiável.
+- **Estado do `qwen-edit-2511`**: numa primeira geração ele **travou o rosto muito bem** (resultado
+  bateu com a foto), mas em chamadas seguintes o servidor `ARCKHÉimg` retornou **HTTP 500 não-tratado**
+  (provável OOM/instabilidade na troca de modelo). → **pendência no lado do `ARCKHÉimg`** (não da
+  skill): estabilizar a edição com `images` antes do modo foto ser confiável.
 
-Decisêo prática: **flux2-klein é o motor padrêo** e entrega o folder em **modo texto** (ou modo foto
+Decisão prática: **flux2-klein é o motor padrão** e entrega o folder em **modo texto** (ou modo foto
 sem travar rosto, via `aparencia`) — 4 cruzamentos validados, personagem consistente nos 6 shots,
 inclusive com **focos por fase da vida** (campo `prompt` por foco). O **modo foto travado** fica
-pendente da estabilizaçêo do `qwen-edit-2511` no `ARCKHÉimg`. Nêo bloqueia a V1.
+pendente da estabilização do `qwen-edit-2511` no `ARCKHÉimg`. Não bloqueia a V1.

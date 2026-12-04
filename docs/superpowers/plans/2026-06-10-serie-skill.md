@@ -49,14 +49,14 @@ estilo:
   arte: manga                   # manga | cartoon | foto
   modelo_pagina: grade-uniforme # grade-uniforme (2x3) | manga-dinamico (assimétrico)
   voz: bella                    # bella | rachel  (só tipos de vídeo)
-  intro: true                   # cartêo de abertura no vídeo: true | false
+  intro: true                   # cartão de abertura no vídeo: true | false
 formato:
   tipo: video-pagina            # texto | hq | video-slideshow | video-pagina
   n_episodios: 3                # quantos episódios
   n_paginas: 3                  # páginas por episódio (cada página = 6 quadros)
   destino: output               # pasta de saída -> <destino>/<serie-id>/ (+ manifesto.json)
 runtime:
-  auto: false                   # true = pula o portêo de aprovaçêo
+  auto: false                   # true = pula o portão de aprovação
   runner: auto                  # auto (inline; mkivideos se de pé e tipo=vídeo) | inline | mkivideos
   notificar: true               # progresso no openpcbot: true | false
 ```
@@ -961,7 +961,7 @@ In `README.md`, after the `skill/motioncomic/` bullet block (before the `skill/r
 Replace the first sentence of `## Estado` with:
 
 ```markdown
-**V1 + V2 construídas.** As skills `folder`, `quadrinho`, `motioncomic` (V1) e `serie` (V2 — criador de série) estêo **construídas e testadas** (suíte verde). Filme (V3) permanece à frente. Página do projeto (landing + guia): [`index.html`](index.html).
+**V1 + V2 construídas.** As skills `folder`, `quadrinho`, `motioncomic` (V1) e `serie` (V2 — criador de série) estão **construídas e testadas** (suíte verde). Filme (V3) permanece à frente. Página do projeto (landing + guia): [`https://linnoff88-dev.github.io/arckhe-ref/`](https://linnoff88-dev.github.io/arckhe-ref/).
 ```
 
 - [ ] **Step 3: Verify the suite still passes**

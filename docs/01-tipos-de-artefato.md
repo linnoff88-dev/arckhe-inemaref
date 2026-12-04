@@ -17,7 +17,7 @@ todas as páginas/episódios. → produzido pela skill `folder`.
 Exemplo: `pagina-foto-age-is-power.png` (a senhora — "AGE IS EXPERIENCE. EXPERIENCE IS POWER").
 
 Foto-realismo em painéis, paleta sépia/âmbar, **SFX em bold** (RACKLE, FLIP, CLACK, WHOOSH), caixas de
-narraçêo, "TO BE CONTINUED". Pessoa real como protagonista.
+narração, "TO BE CONTINUED". Pessoa real como protagonista.
 
 ## Tipo 3 — Página de HQ ilustrada/cartoon
 
@@ -29,7 +29,7 @@ de foto. "PLIM!", "FSSS!", splashes de cor.
 
 ## Implicações de projeto
 
-- **Dois estilos coexistem** (foto e cartoon) → tratar como **presets de estilo** na skill `quadrinho`, nêo
+- **Dois estilos coexistem** (foto e cartoon) → tratar como **presets de estilo** na skill `quadrinho`, não
   escolher um só.
 - **O folder (tipo 1) precede as páginas (tipo 2/3)** → confirma a referência como passo 0.
 - Nos exemplos do ChatGPT o **texto vem grudado (baked)**. O `ARCKHÉref` vai pelo caminho **textless +

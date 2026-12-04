@@ -1,4 +1,4 @@
-"""Narraçêo via daemon ARCKHÉvox (Chatterbox-VC) — POST /tts/vc -> mp3 -> wav.
+"""Narração via daemon ARCKHÉvox (Chatterbox-VC) — POST /tts/vc -> mp3 -> wav.
 
 Antes de chegar ao TTS o texto passa por uma REVISAO leve (`revisar_narracao`):
 colapsa espacos, garante pontuacao final (prosodia/entonacao) e aplica o LEXICO
@@ -90,7 +90,7 @@ def revisar_ortografia(text):
 
 
 def say(text, out_wav, voice="bella"):
-    """Gera narraçêo e salva como wav 44.1k estéreo. Retorna o caminho. O texto
+    """Gera narração e salva como wav 44.1k estéreo. Retorna o caminho. O texto
     passa por `revisar_narracao` (lexico de pronuncia + pontuacao) antes do TTS."""
     text = revisar_narracao(text)
     body = json.dumps({"text": text, "voice": voice, "lang": "pt", "bitrate": "128k"}).encode()
