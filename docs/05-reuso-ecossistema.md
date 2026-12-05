@@ -6,7 +6,7 @@ real → folder → página de HQ → carrossel/série**. O resto já existe. In
 ## ⚠️ Sobreposição crítica: `fontefilm`
 
 `~/projetos/fontefilm` — repo `linnoff88-dev/fontefilm`.
-**"Um diretor de cARCKHÉ de IA que transforma texto em filme de quadrinhos — rodando na sua máquina."**
+**"Um diretor de cinema de IA que transforma texto em filme de quadrinhos — rodando na sua máquina."**
 
 É **quase a mesma visão do `ARCKHÉref`**, do lado do *filme*. Caminho dele:
 ```
@@ -34,7 +34,7 @@ texto + estilo → roteiro (3 atos) → bíblia (personagens/locações/paleta) 
 |---|---|---|
 | **fontefilm** | `linnoff88-dev/fontefilm` | motor de **filme de quadrinhos** (decupagem, montagem) — ver acima. **V3** e base do motion comic. |
 | **videoprodutor** | `linnoff88-dev/videoprodutor` | orquestrador link/assunto → vídeo profissional, 3 camadas, render. Alternativa/par do fontefilm para o filme. |
-| **pixflow** | `linnoff88-dev/pixflow` | imagem estática → vídeo cARCKHÉtográfico (parallax 2.5D, grain, LUT). **Câmera viajando pelos quadros.** |
+| **pixflow** | `linnoff88-dev/pixflow` | imagem estática → vídeo cinematográfico (parallax 2.5D, grain, LUT). **Câmera viajando pelos quadros.** |
 | **skill-video-plan-editor** | `linnoff88-dev/skill-video-plan-editor` | assunto/link → plano de edição (roteiro, beats). Útil pro roteiro da HQ. |
 
 ## Direção / prompt

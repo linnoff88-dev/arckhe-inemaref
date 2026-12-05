@@ -3,7 +3,7 @@
 
 Implementa a "mais acao" pedida: look `acao-epico`, intensidade alta, framing
 fechado e crash_zoom/whip_pan nos beats, com camera VARIADA por cena (ritmo
-cARCKHÉtografico por indice + energia). parallax=0 (desenho). As transicoes ficam
+cinematografico por indice + energia). parallax=0 (desenho). As transicoes ficam
 em `cut` (fadeIn 0) p/ a trilha de narracao casar sem dessincronizar.
 
 Uso: dirigir(stage_dir, energia="alta")  ->  escreve os 2 arquivos no stage_dir.

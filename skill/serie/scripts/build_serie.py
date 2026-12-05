@@ -191,7 +191,7 @@ _REGISTRY = {"texto": _render_texto, "hq": _render_hq,
 # (pagina) convivem na MESMA pasta da serie, com nomes distintos. A letra vem
 # ANTES do epNN: <serie>-a-ep01-<titulo>.mp4 / <serie>-b-ep01-<titulo>.mp4
 # (c reservado p/ um 3o formato FUTURO = Forma A + recurso de FILME, "a+filme":
-#  slideshow com tratamento cARCKHÉtografico/parallax estilo pixflow).
+#  slideshow com tratamento cinematografico/parallax estilo pixflow).
 _VIDEO_FORMA = {"video-slideshow": "a", "video-pagina": "b"}
 
 

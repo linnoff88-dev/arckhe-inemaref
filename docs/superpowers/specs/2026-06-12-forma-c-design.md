@@ -1,4 +1,4 @@
-# Forma C — filme cARCKHÉtográfico dos painéis (design)
+# Forma C — filme cinematográfico dos painéis (design)
 
 Data: 2026-06-12
 Skills envolvidas: `motioncomic` (helper coletor + wrapper de cards) · `diretor-animacao` (MOTOR, externo) · `pixflow` (render, externo)
@@ -10,7 +10,7 @@ Adicionar um 3º formato de vídeo à fábrica — **Forma C = a versão "filme"
 
 ## Decisões travadas
 
-- **Motor = `diretor-animacao`** (skill externo em `~/projetos/diretor-animacao`). É **dirigido por Claude** (VÊ cada imagem, decide câmera por beat com gramática cARCKHÉtográfica, gera o spec do pixflow). **Não reinventar a direção** nem falar com o pixflow na mão.
+- **Motor = `diretor-animacao`** (skill externo em `~/projetos/diretor-animacao`). É **dirigido por Claude** (VÊ cada imagem, decide câmera por beat com gramática cinematográfica, gera o spec do pixflow). **Não reinventar a direção** nem falar com o pixflow na mão.
 - **Render = `pixflow`** (`~/projetos/pixflow`, motor v2.3, spec `pixflow.movie/v1`).
 - **Entrada = assets da Forma A, reusados:** painéis **textless** (`assets/pNNqN.png`) + **narrações** (`assets/pNNqN.wav`). Narração fluida (a locução por quadro que já existe). Sem regerar.
 - **Desenho → `parallax = 0`** (regra de ouro do diretor). O "filme" vem de **câmera dirigida + transições não-uniformes + look/grain/vinheta**, não do 2.5D.

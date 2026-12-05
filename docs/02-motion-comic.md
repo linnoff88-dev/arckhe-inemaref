@@ -24,7 +24,7 @@ Resultado: a HQ vira **vídeo dinâmico** — um *motion comic* narrado.
    onde as coordenadas já são conhecidas).
 2. **Arte sem texto** — para a narração casar e para os balões entrarem em camada quando quiser texto.
 3. **Timing por quadro** — duração de cada parada = duração da narração daquele quadro (timestamps).
-4. **Profundidade opcional** — parallax 2.5D dentro de cada quadro dá premium (camada cARCKHÉ do `pixflow`).
+4. **Profundidade opcional** — parallax 2.5D dentro de cada quadro dá premium (camada cinema do `pixflow`).
 
 ## Onde isso já existe
 

@@ -27,7 +27,7 @@ def build_prompts(ficha, arte):
     # the setting; without it a sensible default keeps the frame full.
     cenario = (ficha.get("cenario") or "in an environment that reflects who they are").strip().rstrip(".")
     retrato = (f"{aparencia}, {cenario}, {art}, environmental three-quarter portrait, "
-               f"rich detailed background, cARCKHÉtic lighting, no text")
+               f"rich detailed background, cinematic lighting, no text")
     focos = []
     for foco in ficha["focos"][:5]:
         if foco.get("prompt"):

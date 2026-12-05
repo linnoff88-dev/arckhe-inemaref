@@ -23,7 +23,7 @@ uploader/canal externo consumir. **Publicar/subir no canal está fora do escopo*
    `hq`/`texto` ficam em **páginas/arquivos separados** por episódio. Nomes **descritivos**.
    **Manifesto sempre junto.**
 3. **Tipos suportados nesta versão:** `texto`, `hq`, `video-slideshow` (Forma A),
-   `video-pagina` (Forma B). **Adiados:** pixflow/fontefilm (cARCKHÉtográfico) e animabook (HQ animada).
+   `video-pagina` (Forma B). **Adiados:** pixflow/fontefilm (cinematográfico) e animabook (HQ animada).
 4. **Portão de aprovação:** bíblia (`biblia.md`) + **folder do protagonista** + **1 página-piloto**
    (ep1/pág1) antes do lote. Flag **`auto`** pula o portão e roda sozinho.
 5. **Runner:** **híbrido plugável** — default **inline** (idempotente, progresso no openpcbot); se o
@@ -181,7 +181,7 @@ Funções puras + render injetável (como nas skills atuais: `generate_fn`/`rend
 ## 10. Fora do escopo / adiado
 
 - **Upload/publicação** real no canal (handoff por pasta de destino).
-- **pixflow/fontefilm** (cARCKHÉtográfico parallax) e **animabook** (HQ animada com social).
+- **pixflow/fontefilm** (cinematográfico parallax) e **animabook** (HQ animada com social).
 - **Modo foto fiel** (rosto real travado) — herda o estado atual do `folder`/`quadrinho`.
 - **nº de quadros por página ≠ 6** — herda a limitação atual do `quadrinho`/`fill_pagina`.
 
